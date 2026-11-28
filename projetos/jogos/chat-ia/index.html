@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+<title>Chat de IA no seu PC (Python)</title>
+<link rel="stylesheet" href="../terminal.css" />
+</head>
+<body style="--neon:#ffd43b">
+  <div class="term" id="t">
+    <div class="term-barra"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span>python chat.py</span></div>
+    <div class="term-saida"></div>
+    <div class="term-entrada" hidden><span class="term-rotulo"></span><input type="text" autocomplete="off" enterkeyhint="send" aria-label="Sua mensagem" /><button type="button">Enviar</button></div>
+  </div>
+  <div class="atalhos" id="atalhos">
+    <button type="button">qual é a capital do Brasil?</button>
+    <button type="button">e quanta gente mora lá?</button>
+    <button type="button">o que eu te perguntei primeiro?</button>
+    <button type="button">sair</button>
+  </div>
+  <p class="nota">Demonstração: aqui as respostas são de exemplo. No seu computador, quem responde é o modelo rodando no Ollama.</p>
+<script src="../terminal.js"></script>
+<script>
+  // Mesmo fluxo do chat.py: a pergunta entra na lista, a lista inteira "vai" pro modelo, a resposta entra na lista também.
+  const t = Terminal(document.getElementById('t'))
+  const historico = []
+  const jaFalou = (re) => historico.some((m) => re.test(m.content.toLowerCase()))
+  function modelo(lista) {
+    const q = lista[lista.length - 1].content.toLowerCase()
+    const perguntas = lista.filter((m) => m.role === 'user')
+    if (/primeir|antes|lembra/.test(q)) return perguntas.length > 1 ? 'Sua primeira pergunta foi: "' + perguntas[0].content + '". Eu sei porque a lista inteira veio junto.' : 'Essa é a sua primeira pergunta. A lista ainda está começando.'
+    if (/capital/.test(q) && /brasil/.test(q)) return 'Brasília.'
+    if (/quanta gente|quantas pessoas|popula|mora l/.test(q)) return jaFalou(/bras[ií]lia|capital/) ? 'Perto de 3 milhões de pessoas.' : 'Lá onde? Você ainda não me disse de que lugar está falando.'
+    if (/\b(oi|olá|ola|e aí|eai|bom dia|boa tarde|boa noite)\b/.test(q)) return 'Oi! Sou um modelo rodando aqui na sua máquina. Pode perguntar.'
+    if (/api/.test(q)) return 'API é uma porta que um programa abre pra outro conversar com ele. Este chat fala com o Ollama por uma, em localhost:11434.'
+    if (/ollama/.test(q)) return 'O Ollama é um programa gratuito que baixa e roda modelos de IA no seu computador.'
+    if (/obrigad/.test(q)) return 'De nada!'
+    return 'Nesta demonstração eu só tenho algumas respostas de exemplo. No seu computador, o modelo responde qualquer pergunta.'
+  }
+  document.getElementById('atalhos').addEventListener('click', (e) => {
+    const b = e.target.closest('button')
+    if (b) t.responde(b.textContent)
+  })
+  ;(async () => {
+    t.escreve('$ python chat.py', 'cmd')
+    t.escreve('Chat de IA no seu PC. Digite sair pra fechar.')
+    while (true) {
+      const texto = (await t.pergunta('Você: ')).trim()
+      if (texto.toLowerCase() === 'sair') break
+      if (!texto) continue
+      historico.push({ role: 'user', content: texto })
+      const linha = t.escreve('IA: ', 'bot')
+      await t.espera(600)
+      const resposta = modelo(historico)
+      linha.textContent += resposta
+      historico.push({ role: 'assistant', content: resposta })
+      t.escreve('(' + historico.length + ' mensagens na memória)', 'fraco')
+    }
+    t.escreve('Até mais!', 'ok')
+    document.getElementById('atalhos').hidden = true
+  })()
+</script>
+</body>
+</html>

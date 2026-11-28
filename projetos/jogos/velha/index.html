@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+<title>Jogo da velha que nunca perde</title>
+<style>
+  /* Moldura do jogo da velha. O velha.js é o mesmo do vídeo, sem mudar uma linha: aqui só muda a roupa e entra o botão de recomeçar. */
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #0d0b14; color: #f8fafc; font-family: 'Poppins', system-ui, sans-serif; -webkit-tap-highlight-color: transparent; }
+  body { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 12px; user-select: none; -webkit-user-select: none; touch-action: manipulation; }
+  #tabuleiro { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; width: min(100%, 360px, 58vh); padding: 10px; border-radius: 16px; background: #15121f; box-shadow: 0 0 0 1px #2a2438, 0 18px 40px -18px #000, 0 0 28px -8px rgba(247,223,30,.45); }
+  #tabuleiro button { aspect-ratio: 1; border: 0; border-radius: 14px; background: #323330; color: #f7df1e; font: 800 clamp(40px, 15vw, 64px)/1 system-ui, sans-serif; cursor: pointer; padding: 0; }
+  #tabuleiro button:active { background: #45463f; }
+  #aviso { margin: 0; font: 800 22px/1.2 system-ui, sans-serif; color: #f7df1e; min-height: 27px; }
+  .novo { border: 0; border-radius: 10px; background: #f7df1e; color: #1b1b1b; font: 700 14px system-ui, sans-serif; padding: 11px 22px; cursor: pointer; }
+  .novo[hidden] { display: none; }
+  .barra { color: #a1a1aa; font-size: 12px; text-align: center; }
+  body.demo { padding: 0; gap: 6px; }
+  body.demo .novo, body.demo .barra { display: none; }
+  body.demo #tabuleiro { width: min(78vw, 72vh); box-shadow: none; }
+  body.demo #aviso { font-size: 16px; min-height: 20px; }
+</style>
+</head>
+<body>
+  <div id="tabuleiro"></div>
+  <p id="aviso"></p>
+  <button type="button" class="novo" id="novo" hidden>↻ Jogar de novo</button>
+  <div class="barra">Você é o X. Toque numa casa e tente ganhar do computador</div>
+  <script src="velha.js"></script>
+  <script>
+    // Só a moldura: o botão de recomeçar (no código do vídeo é um toque no aviso) e, com ?demo=1, um piloto que joga sozinho (vitrine).
+    (function () {
+      const demo = new URLSearchParams(location.search).get('demo') === '1'
+      const novoB = document.getElementById('novo')
+      const recomeca = () => aviso.onclick()
+      if (demo) {
+        document.body.classList.add('demo')
+        let parado = 0
+        setInterval(() => {
+          if (vencedor(casas)) { if (++parado > 3) { parado = 0; recomeca() } return }
+          const livres = casas.map((c, i) => (c ? -1 : i)).filter((i) => i >= 0)
+          joga(livres[Math.floor(Math.random() * livres.length)])
+        }, 900)
+        return
+      }
+      const pinta = () => { novoB.hidden = !vencedor(casas) }
+      tabuleiro.addEventListener('click', () => setTimeout(pinta, 0))
+      novoB.addEventListener('click', () => { recomeca(); pinta() })
+      pinta()
+    })()
+  </script>
+</body>
+</html>

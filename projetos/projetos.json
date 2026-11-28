@@ -1,6 +1,79 @@
 {
  "projetos": [
   {
+   "slug": "chat-ia",
+   "titulo": "Chat de IA no seu PC",
+   "emoji": "💬",
+   "linguagem": "Python",
+   "linhas": 19,
+   "publicado": "28/11",
+   "curto": "Um chat de IA que roda na sua máquina, de graça e com memória da conversa, em 19 linhas de Python.",
+   "altura": 560,
+   "passos": 6,
+   "tipo": "Inteligência artificial",
+   "cor": "#4b8bbe",
+   "icone": "python",
+   "trilha": {
+    "nome": "Python",
+    "img": "assets/learn/python.webp",
+    "neon": "py"
+   },
+   "arquivos": [
+    {
+     "nome": "chat.py",
+     "de": "chat.py",
+     "lang": "py"
+    }
+   ],
+   "como": "Instala o <b>Ollama</b> (ollama.com) e baixa o modelo com <b>ollama pull llama3.2</b>. Depois instala a biblioteca com <b>pip install requests</b> e roda <b>python chat.py</b>.",
+   "completa": [
+    "Conversa salva e retomada depois",
+    "Resposta aparecendo letra por letra",
+    "Personalidade escolhida por você",
+    "Troca de modelo por comando",
+    "Aviso quando o Ollama está desligado"
+   ]
+  },
+  {
+   "slug": "velha",
+   "titulo": "Jogo da velha que nunca perde",
+   "emoji": "⭕",
+   "linguagem": "JavaScript",
+   "linhas": 52,
+   "publicado": "27/11",
+   "curto": "O jogo da velha em que o computador testa todas as partidas antes de jogar e nunca perde, em 52 linhas de JavaScript.",
+   "altura": 600,
+   "passos": 7,
+   "tipo": "Jogo",
+   "cor": "#f7df1e",
+   "icone": "javascript",
+   "trilha": {
+    "nome": "JavaScript",
+    "img": "assets/learn/javascript.webp",
+    "neon": "js"
+   },
+   "arquivos": [
+    {
+     "nome": "index.html",
+     "de": "pagina.html",
+     "lang": "html"
+    },
+    {
+     "nome": "velha.js",
+     "de": "velha.js",
+     "lang": "js"
+    }
+   ],
+   "como": "Cria uma pasta, salva os dois arquivos com esses nomes e abre o <b>index.html</b> no navegador.",
+   "completa": [
+    "Escolher quem começa",
+    "Níveis de dificuldade",
+    "Placar de empates e derrotas",
+    "Linha vencedora destacada",
+    "Modo para duas pessoas"
+   ]
+  },
+  {
    "slug": "forca",
    "titulo": "Jogo da forca",
    "emoji": "🪢",
