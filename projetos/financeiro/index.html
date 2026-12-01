@@ -50,6 +50,52 @@
           <div class="pcard__txt pj-destaque__txt"><span class="pcard__tipo">Banco de dados</span><h3>📊 Controle financeiro em SQL</h3><p>SQL · 29 linhas · feito no canal em 20/11</p></div>
         </div>
 
+
+        <div class="pj-ex" data-exercicio data-certa="0">
+          <span class="badge badge--purple">Passo 3 de 4 · grátis</span>
+          <h2 class="pj-h2">🧠 Quanto sobrou</h2>
+          <p class="pj-ex__texto">O CASE olha cada linha: se é entrada, soma o valor; se é saída, soma o valor negativo. No fim sobra o saldo.</p>
+          <div class="codigo codigo--sql">
+            <div class="codigo__topo"><img src="../../assets/learn/sql.webp" alt="" />financeiro.sql</div>
+            <pre><code data-lang="sql">SELECT ROUND(SUM(CASE WHEN tipo = 'entrada'
+  THEN valor ELSE -valor END), 2) AS saldo
+FROM lancamentos;</code></pre>
+          </div>
+          <p class="pj-ex__pergunta">O que o CASE faz nessa conta?</p>
+          <div class="pj-ex__ops">
+            <button type="button" class="pj-ex__op" data-op="0">Soma as entradas e subtrai as saídas</button>
+            <button type="button" class="pj-ex__op" data-op="1">Ordena as linhas</button>
+            <button type="button" class="pj-ex__op" data-op="2">Conta quantas linhas tem</button>
+          </div>
+          <div class="pj-ex__fim" data-ex-fim hidden>
+            <p class="pj-ex__veredito" data-ex-veredito></p>
+            <p class="pj-ex__explica">Saída vira -valor, então somar tudo já dá entradas menos saídas.</p>
+            <p class="pj-ex__clube">Esse é 1 dos 4 passos desse projeto no CondeClub. Cada um com explicação, um bloco de código e um exercício assim.</p>
+            <a href="#plano-anual" class="btn btn--primary">Quero fazer os 4 passos</a>
+          </div>
+        </div>
+        <script>
+          (function () {
+            var cx = document.querySelector('[data-exercicio]'); if (!cx) return;
+            var certa = cx.getAttribute('data-certa');
+            var ops = cx.querySelectorAll('[data-op]');
+            ops.forEach(function (b) {
+              b.addEventListener('click', function () {
+                if (cx.classList.contains('is-feito')) return;
+                cx.classList.add('is-feito');
+                var acertou = b.getAttribute('data-op') === certa;
+                ops.forEach(function (o) {
+                  o.disabled = true;
+                  if (o.getAttribute('data-op') === certa) o.classList.add('is-certa');
+                });
+                if (!acertou) b.classList.add('is-errada');
+                cx.querySelector('[data-ex-veredito]').textContent = acertou ? '✅ Acertou!' : '❌ Quase. A certa é a verde.';
+                cx.querySelector('[data-ex-fim]').hidden = false;
+              });
+            });
+          })();
+        </script>
+
         <div class="pj-codigo">
           <h2 class="pj-h2">💻 O código</h2>
           <p class="pj-como">Com o SQLite: <b>sqlite3 financeiro.db &lt; financeiro.sql</b>. Ou cola num site de SQL online.</p>
@@ -137,6 +183,7 @@ ORDER BY total DESC;</code></pre>
           </div>
         </div>
         <p class="pj-planos__fim">7 dias de garantia nos dois planos · <a href="../../">Ver tudo que tem no clube</a></p>
+        <p class="pj-planos__fim pj-planos__acesso">Pagou, entrou: é só usar o mesmo e-mail da compra. Você recebe um código de 6 dígitos na hora, sem senha.</p>
         </div>
       </div>
     </section>

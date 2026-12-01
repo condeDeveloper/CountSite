@@ -50,6 +50,55 @@
           <div class="pcard__txt pj-destaque__txt"><span class="pcard__tipo">Produtividade</span><h3>🍅 Timer Pomodoro</h3><p>Java · 59 linhas</p></div>
         </div>
 
+
+        <div class="pj-ex" data-exercicio data-certa="0">
+          <span class="badge badge--purple">Passo 4 de 5 · grátis</span>
+          <h2 class="pj-h2">🧠 Trocar foco e pausa</h2>
+          <p class="pj-ex__texto">Quando o restante passa de zero, o modo vira. Se estava em foco, conta mais um ciclo (e mais um tomatinho). O beep avisa a troca.</p>
+          <div class="codigo codigo--java">
+            <div class="codigo__topo"><img src="../../assets/learn/java.webp" alt="" />Pomodoro.java</div>
+            <pre><code data-lang="java">if (restante &lt; 0) {
+    if (foco) ciclos++;
+    foco = !foco;
+    restante = foco ? FOCO : PAUSA;
+    Toolkit.getDefaultToolkit().beep();
+}</code></pre>
+          </div>
+          <p class="pj-ex__pergunta">Quando o número de ciclos aumenta?</p>
+          <div class="pj-ex__ops">
+            <button type="button" class="pj-ex__op" data-op="0">Quando termina um foco</button>
+            <button type="button" class="pj-ex__op" data-op="1">Quando termina uma pausa</button>
+            <button type="button" class="pj-ex__op" data-op="2">A cada segundo</button>
+          </div>
+          <div class="pj-ex__fim" data-ex-fim hidden>
+            <p class="pj-ex__veredito" data-ex-veredito></p>
+            <p class="pj-ex__explica">O if (foco) só soma quando quem acabou foi o foco.</p>
+            <p class="pj-ex__clube">Esse é 1 dos 5 passos desse projeto no CondeClub. Cada um com explicação, um bloco de código e um exercício assim.</p>
+            <a href="#plano-anual" class="btn btn--primary">Quero fazer os 5 passos</a>
+          </div>
+        </div>
+        <script>
+          (function () {
+            var cx = document.querySelector('[data-exercicio]'); if (!cx) return;
+            var certa = cx.getAttribute('data-certa');
+            var ops = cx.querySelectorAll('[data-op]');
+            ops.forEach(function (b) {
+              b.addEventListener('click', function () {
+                if (cx.classList.contains('is-feito')) return;
+                cx.classList.add('is-feito');
+                var acertou = b.getAttribute('data-op') === certa;
+                ops.forEach(function (o) {
+                  o.disabled = true;
+                  if (o.getAttribute('data-op') === certa) o.classList.add('is-certa');
+                });
+                if (!acertou) b.classList.add('is-errada');
+                cx.querySelector('[data-ex-veredito]').textContent = acertou ? '✅ Acertou!' : '❌ Quase. A certa é a verde.';
+                cx.querySelector('[data-ex-fim]').hidden = false;
+              });
+            });
+          })();
+        </script>
+
         <div class="pj-codigo">
           <h2 class="pj-h2">💻 O código</h2>
           <p class="pj-como">Com o Java instalado: <b>javac Pomodoro.java</b> e depois <b>java Pomodoro</b>. A janela abre sozinha.</p>
@@ -170,6 +219,7 @@ public class Pomodoro {
           </div>
         </div>
         <p class="pj-planos__fim">7 dias de garantia nos dois planos · <a href="../../">Ver tudo que tem no clube</a></p>
+        <p class="pj-planos__fim pj-planos__acesso">Pagou, entrou: é só usar o mesmo e-mail da compra. Você recebe um código de 6 dígitos na hora, sem senha.</p>
         </div>
       </div>
     </section>

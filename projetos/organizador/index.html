@@ -50,6 +50,54 @@
           <div class="pcard__txt pj-destaque__txt"><span class="pcard__tipo">Automação</span><h3>📂 Organizador automático</h3><p>Python · 32 linhas</p></div>
         </div>
 
+
+        <div class="pj-ex" data-exercicio data-certa="2">
+          <span class="badge badge--purple">Passo 3 de 5 · grátis</span>
+          <h2 class="pj-h2">🧠 Descobrir o destino</h2>
+          <p class="pj-ex__texto">A função olha a extensão do arquivo, em minúscula (assim .JPG também conta), e procura em qual lista ela está. Se não achar em nenhuma, vai pra Outros.</p>
+          <div class="codigo codigo--py">
+            <div class="codigo__topo"><img src="../../assets/learn/python.webp" alt="" />organizador.py</div>
+            <pre><code data-lang="py">def destino(arquivo):
+    for pasta, extensoes in TIPOS.items():
+        if arquivo.suffix.lower() in extensoes:
+            return pasta
+    return &quot;Outros&quot;</code></pre>
+          </div>
+          <p class="pj-ex__pergunta">Pra onde vai o arquivo instalador.exe?</p>
+          <div class="pj-ex__ops">
+            <button type="button" class="pj-ex__op" data-op="0">Documentos</button>
+            <button type="button" class="pj-ex__op" data-op="1">Compactados</button>
+            <button type="button" class="pj-ex__op" data-op="2">Outros</button>
+          </div>
+          <div class="pj-ex__fim" data-ex-fim hidden>
+            <p class="pj-ex__veredito" data-ex-veredito></p>
+            <p class="pj-ex__explica">.exe não está em nenhuma lista, então o laço termina e a função devolve &quot;Outros&quot;.</p>
+            <p class="pj-ex__clube">Esse é 1 dos 5 passos desse projeto no CondeClub. Cada um com explicação, um bloco de código e um exercício assim.</p>
+            <a href="#plano-anual" class="btn btn--primary">Quero fazer os 5 passos</a>
+          </div>
+        </div>
+        <script>
+          (function () {
+            var cx = document.querySelector('[data-exercicio]'); if (!cx) return;
+            var certa = cx.getAttribute('data-certa');
+            var ops = cx.querySelectorAll('[data-op]');
+            ops.forEach(function (b) {
+              b.addEventListener('click', function () {
+                if (cx.classList.contains('is-feito')) return;
+                cx.classList.add('is-feito');
+                var acertou = b.getAttribute('data-op') === certa;
+                ops.forEach(function (o) {
+                  o.disabled = true;
+                  if (o.getAttribute('data-op') === certa) o.classList.add('is-certa');
+                });
+                if (!acertou) b.classList.add('is-errada');
+                cx.querySelector('[data-ex-veredito]').textContent = acertou ? '✅ Acertou!' : '❌ Quase. A certa é a verde.';
+                cx.querySelector('[data-ex-fim]').hidden = false;
+              });
+            });
+          })();
+        </script>
+
         <div class="pj-codigo">
           <h2 class="pj-h2">💻 O código</h2>
           <p class="pj-como">Testa primeiro numa pasta de teste: <b>python organizador.py C:	este</b>. Sem a pasta, ele organiza a sua Downloads (e pergunta antes).</p>
@@ -144,6 +192,7 @@ print(f&quot;\nPronto! {movidos} arquivos organizados.&quot;)</code></pre>
           </div>
         </div>
         <p class="pj-planos__fim">7 dias de garantia nos dois planos · <a href="../../">Ver tudo que tem no clube</a></p>
+        <p class="pj-planos__fim pj-planos__acesso">Pagou, entrou: é só usar o mesmo e-mail da compra. Você recebe um código de 6 dígitos na hora, sem senha.</p>
         </div>
       </div>
     </section>

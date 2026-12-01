@@ -50,6 +50,52 @@
           <div class="pcard__txt pj-destaque__txt"><span class="pcard__tipo">Jogo</span><h3>🧱 Jogo dos blocos</h3><p>JavaScript · 54 linhas · feito no canal em 22/11</p></div>
         </div>
 
+
+        <div class="pj-ex" data-exercicio data-certa="0">
+          <span class="badge badge--purple">Passo 5 de 7 · grátis</span>
+          <h2 class="pj-h2">🧠 O truque da linha que some</h2>
+          <p class="pj-ex__texto">Linha sem nenhum zero está completa. O filter guarda só as linhas que ainda têm zero, ou seja, joga fora as completas. Depois a gente põe linhas vazias em cima até voltar a ter 20.</p>
+          <div class="codigo codigo--js">
+            <div class="codigo__topo"><img src="../../assets/learn/javascript.webp" alt="" />blocos.js</div>
+            <pre><code data-lang="js">grade = grade.filter(l =&gt; l.includes(0))
+linhas += A - grade.length
+while (grade.length &lt; A) grade.unshift(Array(L).fill(0))</code></pre>
+          </div>
+          <p class="pj-ex__pergunta">Por que l.includes(0) apaga as linhas completas?</p>
+          <div class="pj-ex__ops">
+            <button type="button" class="pj-ex__op" data-op="0">Porque o filter guarda só as linhas que ainda têm casa vazia</button>
+            <button type="button" class="pj-ex__op" data-op="1">Porque o includes apaga os zeros</button>
+            <button type="button" class="pj-ex__op" data-op="2">Porque linha completa vira zero</button>
+          </div>
+          <div class="pj-ex__fim" data-ex-fim hidden>
+            <p class="pj-ex__veredito" data-ex-veredito></p>
+            <p class="pj-ex__explica">Linha completa não tem zero, então o filter não guarda ela. Ela some.</p>
+            <p class="pj-ex__clube">Esse é 1 dos 7 passos desse jogo no CondeClub. Cada um com explicação, um bloco de código e um exercício assim.</p>
+            <a href="#plano-anual" class="btn btn--primary">Quero fazer os 7 passos</a>
+          </div>
+        </div>
+        <script>
+          (function () {
+            var cx = document.querySelector('[data-exercicio]'); if (!cx) return;
+            var certa = cx.getAttribute('data-certa');
+            var ops = cx.querySelectorAll('[data-op]');
+            ops.forEach(function (b) {
+              b.addEventListener('click', function () {
+                if (cx.classList.contains('is-feito')) return;
+                cx.classList.add('is-feito');
+                var acertou = b.getAttribute('data-op') === certa;
+                ops.forEach(function (o) {
+                  o.disabled = true;
+                  if (o.getAttribute('data-op') === certa) o.classList.add('is-certa');
+                });
+                if (!acertou) b.classList.add('is-errada');
+                cx.querySelector('[data-ex-veredito]').textContent = acertou ? '✅ Acertou!' : '❌ Quase. A certa é a verde.';
+                cx.querySelector('[data-ex-fim]').hidden = false;
+              });
+            });
+          })();
+        </script>
+
         <div class="pj-codigo">
           <h2 class="pj-h2">💻 O código</h2>
           <p class="pj-como">Cria uma pasta, salva os dois arquivos com esses nomes e abre o <b>index.html</b> no navegador.</p>
@@ -177,6 +223,7 @@ nova()</code></pre>
           </div>
         </div>
         <p class="pj-planos__fim">7 dias de garantia nos dois planos · <a href="../../">Ver tudo que tem no clube</a></p>
+        <p class="pj-planos__fim pj-planos__acesso">Pagou, entrou: é só usar o mesmo e-mail da compra. Você recebe um código de 6 dígitos na hora, sem senha.</p>
         </div>
       </div>
     </section>

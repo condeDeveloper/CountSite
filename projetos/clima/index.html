@@ -50,6 +50,61 @@
           <div class="pcard__txt pj-destaque__txt"><span class="pcard__tipo">API</span><h3>🌦️ App do clima</h3><p>C# · 47 linhas</p></div>
         </div>
 
+
+        <div class="pj-ex" data-exercicio data-certa="0">
+          <span class="badge badge--purple">Passo 4 de 4 · grátis</span>
+          <h2 class="pj-h2">🧠 Os 5 dias e os emojis</h2>
+          <p class="pj-ex__texto">A API manda um número pra cada tipo de tempo. O switch traduz: 0 é céu limpo, 95 pra cima é trovoada. O laço mostra os 5 dias com máxima e mínima.</p>
+          <div class="codigo codigo--cs">
+            <div class="codigo__topo"><img src="../../assets/learn/csharp.webp" alt="" />Program.cs</div>
+            <pre><code data-lang="cs">static string Descreve(int codigo) =&gt; codigo switch
+{
+    0 =&gt; &quot;☀️ céu limpo&quot;,
+    1 or 2 =&gt; &quot;⛅ poucas nuvens&quot;,
+    3 =&gt; &quot;☁️ nublado&quot;,
+    45 or 48 =&gt; &quot;🌫️ neblina&quot;,
+    &gt;= 51 and &lt;= 67 =&gt; &quot;🌧️ chuva&quot;,
+    &gt;= 71 and &lt;= 77 =&gt; &quot;❄️ neve&quot;,
+    &gt;= 80 and &lt;= 82 =&gt; &quot;🌦️ pancadas&quot;,
+    &gt;= 95 =&gt; &quot;⛈️ trovoada&quot;,
+    _ =&gt; &quot;🌡️ variado&quot;,
+};</code></pre>
+          </div>
+          <p class="pj-ex__pergunta">O código 0 significa o quê?</p>
+          <div class="pj-ex__ops">
+            <button type="button" class="pj-ex__op" data-op="0">Céu limpo</button>
+            <button type="button" class="pj-ex__op" data-op="1">Chuva forte</button>
+            <button type="button" class="pj-ex__op" data-op="2">Erro na API</button>
+          </div>
+          <div class="pj-ex__fim" data-ex-fim hidden>
+            <p class="pj-ex__veredito" data-ex-veredito></p>
+            <p class="pj-ex__explica">É a primeira linha do switch: 0 vira &quot;☀️ céu limpo&quot;.</p>
+            <p class="pj-ex__clube">Esse é 1 dos 4 passos desse projeto no CondeClub. Cada um com explicação, um bloco de código e um exercício assim.</p>
+            <a href="#plano-anual" class="btn btn--primary">Quero fazer os 4 passos</a>
+          </div>
+        </div>
+        <script>
+          (function () {
+            var cx = document.querySelector('[data-exercicio]'); if (!cx) return;
+            var certa = cx.getAttribute('data-certa');
+            var ops = cx.querySelectorAll('[data-op]');
+            ops.forEach(function (b) {
+              b.addEventListener('click', function () {
+                if (cx.classList.contains('is-feito')) return;
+                cx.classList.add('is-feito');
+                var acertou = b.getAttribute('data-op') === certa;
+                ops.forEach(function (o) {
+                  o.disabled = true;
+                  if (o.getAttribute('data-op') === certa) o.classList.add('is-certa');
+                });
+                if (!acertou) b.classList.add('is-errada');
+                cx.querySelector('[data-ex-veredito]').textContent = acertou ? '✅ Acertou!' : '❌ Quase. A certa é a verde.';
+                cx.querySelector('[data-ex-fim]').hidden = false;
+              });
+            });
+          })();
+        </script>
+
         <div class="pj-codigo">
           <h2 class="pj-h2">💻 O código</h2>
           <p class="pj-como">Com o .NET 9 instalado, salva os dois arquivos numa pasta e roda <b>dotnet run</b> dentro dela. Não precisa de chave.</p>
@@ -173,6 +228,7 @@ static string Descreve(int codigo) =&gt; codigo switch
           </div>
         </div>
         <p class="pj-planos__fim">7 dias de garantia nos dois planos · <a href="../../">Ver tudo que tem no clube</a></p>
+        <p class="pj-planos__fim pj-planos__acesso">Pagou, entrou: é só usar o mesmo e-mail da compra. Você recebe um código de 6 dígitos na hora, sem senha.</p>
         </div>
       </div>
     </section>

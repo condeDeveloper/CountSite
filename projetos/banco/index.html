@@ -50,6 +50,55 @@
           <div class="pcard__txt pj-destaque__txt"><span class="pcard__tipo">Sistema</span><h3>🏦 Mini sistema bancário</h3><p>Java · 64 linhas</p></div>
         </div>
 
+
+        <div class="pj-ex" data-exercicio data-certa="1">
+          <span class="badge badge--purple">Passo 3 de 5 · grátis</span>
+          <h2 class="pj-h2">🧠 Sacar sem ficar negativo</h2>
+          <p class="pj-ex__texto">O saque tem uma regra a mais: não dá pra tirar mais do que tem.</p>
+          <div class="codigo codigo--java">
+            <div class="codigo__topo"><img src="../../assets/learn/java.webp" alt="" />Banco.java</div>
+            <pre><code data-lang="java">if (valor &gt; saldo) {
+    System.out.println(&quot;Saldo insuficiente.&quot;);
+    return;
+}
+saldo -= valor;
+extrato.add(String.format(&quot;- R$ %.2f  saque&quot;, valor));</code></pre>
+          </div>
+          <p class="pj-ex__pergunta">Com saldo de R$ 100, um saque de R$ 150 faz o quê?</p>
+          <div class="pj-ex__ops">
+            <button type="button" class="pj-ex__op" data-op="0">Deixa o saldo em -50</button>
+            <button type="button" class="pj-ex__op" data-op="1">Mostra &quot;Saldo insuficiente.&quot; e nada muda</button>
+            <button type="button" class="pj-ex__op" data-op="2">Saca só os 100</button>
+          </div>
+          <div class="pj-ex__fim" data-ex-fim hidden>
+            <p class="pj-ex__veredito" data-ex-veredito></p>
+            <p class="pj-ex__explica">150 é maior que 100, então o if para o saque antes do saldo -= valor.</p>
+            <p class="pj-ex__clube">Esse é 1 dos 5 passos desse projeto no CondeClub. Cada um com explicação, um bloco de código e um exercício assim.</p>
+            <a href="#plano-anual" class="btn btn--primary">Quero fazer os 5 passos</a>
+          </div>
+        </div>
+        <script>
+          (function () {
+            var cx = document.querySelector('[data-exercicio]'); if (!cx) return;
+            var certa = cx.getAttribute('data-certa');
+            var ops = cx.querySelectorAll('[data-op]');
+            ops.forEach(function (b) {
+              b.addEventListener('click', function () {
+                if (cx.classList.contains('is-feito')) return;
+                cx.classList.add('is-feito');
+                var acertou = b.getAttribute('data-op') === certa;
+                ops.forEach(function (o) {
+                  o.disabled = true;
+                  if (o.getAttribute('data-op') === certa) o.classList.add('is-certa');
+                });
+                if (!acertou) b.classList.add('is-errada');
+                cx.querySelector('[data-ex-veredito]').textContent = acertou ? '✅ Acertou!' : '❌ Quase. A certa é a verde.';
+                cx.querySelector('[data-ex-fim]').hidden = false;
+              });
+            });
+          })();
+        </script>
+
         <div class="pj-codigo">
           <h2 class="pj-h2">💻 O código</h2>
           <p class="pj-como">Com o Java instalado: <b>javac Banco.java</b> e depois <b>java Banco</b>, no terminal.</p>
@@ -175,6 +224,7 @@ public class Banco {
           </div>
         </div>
         <p class="pj-planos__fim">7 dias de garantia nos dois planos · <a href="../../">Ver tudo que tem no clube</a></p>
+        <p class="pj-planos__fim pj-planos__acesso">Pagou, entrou: é só usar o mesmo e-mail da compra. Você recebe um código de 6 dígitos na hora, sem senha.</p>
         </div>
       </div>
     </section>

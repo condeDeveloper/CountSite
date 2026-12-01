@@ -32,7 +32,23 @@
     "Personalidade escolhida por você",
     "Troca de modelo por comando",
     "Aviso quando o Ollama está desligado"
-   ]
+   ],
+   "exercicio": {
+    "passo": 5,
+    "titulo": "Guardar a resposta",
+    "texto": "A resposta volta em JSON. O texto fica dentro de message e depois content. Ele entra na lista também, agora com o papel assistant, e a função devolve o texto pra quem chamou.",
+    "lang": "py",
+    "arquivo": "chat.py",
+    "codigo": "resposta = r.json()['message']['content']\nhistorico.append({'role': 'assistant', 'content': resposta})\nreturn resposta",
+    "enunciado": "Por que guardar a resposta da IA na lista?",
+    "opcoes": [
+     "Pra na próxima pergunta ela saber o que já respondeu",
+     "Pra o programa ficar mais rápido",
+     "Não precisa, é enfeite"
+    ],
+    "certa": 0,
+    "explica": "Se só as suas perguntas fossem guardadas, a IA não saberia o que ela mesma disse antes."
+   }
   },
   {
    "slug": "velha",
@@ -71,7 +87,23 @@
     "Placar de empates e derrotas",
     "Linha vencedora destacada",
     "Modo para duas pessoas"
-   ]
+   ],
+   "exercicio": {
+    "passo": 3,
+    "titulo": "Quem ganhou",
+    "texto": "A função vencedor passa pelas oito trincas. Se as três casas de uma trinca têm a mesma letra, devolve essa letra. Se ninguém fechou e ainda tem casa vazia, devolve null, que quer dizer \"o jogo continua\". Sem casa vazia, é empate.",
+    "lang": "js",
+    "arquivo": "velha.js",
+    "codigo": "function vencedor(c) {\n  for (const [a, b, d] of LINHAS)\n    if (c[a] && c[a] === c[b] && c[a] === c[d]) return c[a]\n  return c.includes('') ? null : 'empate'\n}",
+    "enunciado": "Pra que serve o \"c[a] &&\" no começo do if?",
+    "opcoes": [
+     "Pra três casas vazias não contarem como vitória",
+     "Pra deixar o jogo mais rápido",
+     "Pra trocar de jogador"
+    ],
+    "certa": 0,
+    "explica": "Três casas vazias também são iguais entre si. O c[a] garante que tem uma letra ali antes de comparar."
+   }
   },
   {
    "slug": "forca",
@@ -110,7 +142,23 @@
     "Categorias de palavras",
     "Placar de vitórias e derrotas",
     "Palavras com acento"
-   ]
+   ],
+   "exercicio": {
+    "passo": 5,
+    "titulo": "Ganhou ou não",
+    "texto": "A função ganhou olha letra por letra da palavra e pergunta: essa letra já foi chutada? Se a resposta for sim pra todas, a pessoa ganhou.",
+    "lang": "js",
+    "arquivo": "forca.js",
+    "codigo": "function ganhou() {\n  return [...palavra].every((c) => letras.includes(c))\n}",
+    "enunciado": "A palavra é SENHA e as letras chutadas são S, E, N, A. A função devolve o quê?",
+    "opcoes": [
+     "true",
+     "false, porque falta o H",
+     "Dá erro"
+    ],
+    "certa": 1,
+    "explica": "O every só devolve true quando todas as letras passam no teste. O H ainda não foi chutado."
+   }
   },
   {
    "slug": "cinco-letras",
@@ -144,7 +192,23 @@
     "Só aceitar palavra que existe",
     "Placar de sequência de vitórias",
     "Palavras com acento"
-   ]
+   ],
+   "exercicio": {
+    "passo": 4,
+    "titulo": "Segunda passada: o amarelo",
+    "texto": "São duas passadas. Na segunda, a função olha só as posições que continuam cinza. Se a letra do chute ainda existe na sobra, fica amarela e também sai da sobra. Por isso, se a palavra tem um A só e o chute tem dois, só um acende.",
+    "lang": "py",
+    "arquivo": "termo.py",
+    "codigo": "for i in range(5):\n    if cor[i] == CINZA and chute[i] in sobra:\n        cor[i] = AMARELO\n        sobra.remove(chute[i])\nreturn cor",
+    "enunciado": "A palavra certa é SENHA e o chute é CASAL. Quantos A ficam amarelos?",
+    "opcoes": [
+     "Os dois",
+     "Só o primeiro",
+     "Nenhum"
+    ],
+    "certa": 1,
+    "explica": "SENHA tem um A só. O primeiro A do chute usa esse A e tira da sobra. O segundo não acha mais nada e fica cinza."
+   }
   },
   {
    "slug": "passarinho",
@@ -183,7 +247,23 @@
     "Passarinho que inclina ao subir e cair",
     "Chão e nuvens andando",
     "Som no pulo e na batida"
-   ]
+   ],
+   "exercicio": {
+    "passo": 5,
+    "titulo": "A gravidade e os canos novos",
+    "texto": "A função anda é o coração do jogo. A cada passo a velocidade aumenta um pouco (a gravidade) e o passarinho desce. A cada 80 passos nasce um cano na borda direita, com o vão numa altura sorteada.",
+    "lang": "js",
+    "arquivo": "passaro.js",
+    "codigo": "function anda() {\n  if (!vivo) return\n  vel += 0.35\n  y += vel\n  if (passo++ % 80 === 0) {\n    const topo = 40 + Math.random() * (A - VAO - 80)\n    canos.push({ x: L, topo, contou: false })\n  }",
+    "enunciado": "O que faz o passarinho cair cada vez mais rápido?",
+    "opcoes": [
+     "O Math.random",
+     "A velocidade ganha 0.35 a cada passo e é somada na altura",
+     "O número 80"
+    ],
+    "certa": 1,
+    "explica": "A velocidade cresce sempre, então cada passo desce mais que o anterior. É a gravidade."
+   }
   },
   {
    "slug": "dinossauro",
@@ -217,7 +297,23 @@
     "Agachar com a seta pra baixo",
     "Dia virando noite",
     "Som no pulo e na batida"
-   ]
+   ],
+   "exercicio": {
+    "passo": 4,
+    "titulo": "O pulo",
+    "texto": "Apertou a tecla: se o dinossauro bateu, o jogo recomeça. Se ele está no chão, ganha velocidade pra cima (negativa, porque na tela o y cresce pra baixo). No ar a tecla não faz nada, então não existe pulo duplo.",
+    "lang": "py",
+    "arquivo": "dino.py",
+    "codigo": "def pula(_=None):\n    global vel\n    if not vivo: novo()\n    elif y == CHAO: vel = -13",
+    "enunciado": "O que acontece se apertar a tecla com o dinossauro no ar?",
+    "opcoes": [
+     "Ele pula de novo",
+     "Nada, porque ele não está no chão",
+     "O jogo recomeça"
+    ],
+    "certa": 1,
+    "explica": "O pulo só vale quando y == CHAO. No ar, nenhuma das duas condições é verdadeira."
+   }
   },
   {
    "slug": "blocos",
@@ -256,7 +352,23 @@
    "tipo": "Jogo",
    "cor": "#f7df1e",
    "icone": "javascript",
-   "como": "Cria uma pasta, salva os dois arquivos com esses nomes e abre o <b>index.html</b> no navegador."
+   "como": "Cria uma pasta, salva os dois arquivos com esses nomes e abre o <b>index.html</b> no navegador.",
+   "exercicio": {
+    "passo": 5,
+    "titulo": "O truque da linha que some",
+    "texto": "Linha sem nenhum zero está completa. O filter guarda só as linhas que ainda têm zero, ou seja, joga fora as completas. Depois a gente põe linhas vazias em cima até voltar a ter 20.",
+    "lang": "js",
+    "arquivo": "blocos.js",
+    "codigo": "grade = grade.filter(l => l.includes(0))\nlinhas += A - grade.length\nwhile (grade.length < A) grade.unshift(Array(L).fill(0))",
+    "enunciado": "Por que l.includes(0) apaga as linhas completas?",
+    "opcoes": [
+     "Porque o filter guarda só as linhas que ainda têm casa vazia",
+     "Porque o includes apaga os zeros",
+     "Porque linha completa vira zero"
+    ],
+    "certa": 0,
+    "explica": "Linha completa não tem zero, então o filter não guarda ela. Ela some."
+   }
   },
   {
    "slug": "cobrinha",
@@ -295,7 +407,23 @@
    "tipo": "Jogo",
    "cor": "#f7df1e",
    "icone": "javascript",
-   "como": "Cria uma pasta, salva os dois arquivos com esses nomes e abre o <b>index.html</b> no navegador."
+   "como": "Cria uma pasta, salva os dois arquivos com esses nomes e abre o <b>index.html</b> no navegador.",
+   "exercicio": {
+    "passo": 5,
+    "titulo": "O truque: andar sem andar",
+    "texto": "A cobra nunca se mexe de verdade. A cada passo entra uma cabeça nova na frente e sai o rabo de trás. Pra quem olha, parece que ela andou.",
+    "lang": "js",
+    "arquivo": "cobrinha.js",
+    "codigo": "cobra.unshift(c)  // entra a cabeça\ncobra.pop()       // sai o rabo\ndesenha()",
+    "enunciado": "O que o pop faz com a lista da cobra?",
+    "opcoes": [
+     "Tira o último item (o rabo)",
+     "Tira o primeiro item (a cabeça)",
+     "Apaga a lista inteira"
+    ],
+    "certa": 0,
+    "explica": "pop tira o último item. Cabeça entra na frente, rabo sai atrás: a cobra anda."
+   }
   },
   {
    "slug": "chatbot",
@@ -327,7 +455,23 @@
     "Conversa salva e retomada depois",
     "Quanto cada conversa custou",
     "Versão no navegador"
-   ]
+   ],
+   "exercicio": {
+    "passo": 3,
+    "titulo": "O histórico",
+    "texto": "A API não lembra da conversa sozinha. Quem lembra é o programa: cada pergunta entra numa lista, e a lista inteira vai junto em toda chamada.",
+    "lang": "py",
+    "arquivo": "chatbot.py",
+    "codigo": "historico.append({\"role\": \"user\", \"content\": pergunta})",
+    "enunciado": "Por que mandar o histórico inteiro toda vez?",
+    "opcoes": [
+     "Porque a API não guarda a conversa sozinha",
+     "Pra conversa ficar mais barata",
+     "Porque o Python exige"
+    ],
+    "certa": 0,
+    "explica": "Cada chamada é independente. Sem o histórico, o bot esqueceria o que você disse um segundo atrás."
+   }
   },
   {
    "slug": "organizador",
@@ -359,7 +503,23 @@
     "Desfaz a última organização",
     "Regras suas por nome de arquivo",
     "Relatório do espaço liberado"
-   ]
+   ],
+   "exercicio": {
+    "passo": 3,
+    "titulo": "Descobrir o destino",
+    "texto": "A função olha a extensão do arquivo, em minúscula (assim .JPG também conta), e procura em qual lista ela está. Se não achar em nenhuma, vai pra Outros.",
+    "lang": "py",
+    "arquivo": "organizador.py",
+    "codigo": "def destino(arquivo):\n    for pasta, extensoes in TIPOS.items():\n        if arquivo.suffix.lower() in extensoes:\n            return pasta\n    return \"Outros\"",
+    "enunciado": "Pra onde vai o arquivo instalador.exe?",
+    "opcoes": [
+     "Documentos",
+     "Compactados",
+     "Outros"
+    ],
+    "certa": 2,
+    "explica": ".exe não está em nenhuma lista, então o laço termina e a função devolve \"Outros\"."
+   }
   },
   {
    "slug": "pomodoro",
@@ -391,7 +551,23 @@
     "Tempos que você escolhe",
     "Notificação do sistema na troca",
     "Histórico dos dias com mais foco"
-   ]
+   ],
+   "exercicio": {
+    "passo": 4,
+    "titulo": "Trocar foco e pausa",
+    "texto": "Quando o restante passa de zero, o modo vira. Se estava em foco, conta mais um ciclo (e mais um tomatinho). O beep avisa a troca.",
+    "lang": "java",
+    "arquivo": "Pomodoro.java",
+    "codigo": "if (restante < 0) {\n    if (foco) ciclos++;\n    foco = !foco;\n    restante = foco ? FOCO : PAUSA;\n    Toolkit.getDefaultToolkit().beep();\n}",
+    "enunciado": "Quando o número de ciclos aumenta?",
+    "opcoes": [
+     "Quando termina um foco",
+     "Quando termina uma pausa",
+     "A cada segundo"
+    ],
+    "certa": 0,
+    "explica": "O if (foco) só soma quando quem acabou foi o foco."
+   }
   },
   {
    "slug": "banco",
@@ -423,7 +599,23 @@
     "Várias contas com senha",
     "Pix entre contas",
     "Extrato salvo em arquivo"
-   ]
+   ],
+   "exercicio": {
+    "passo": 3,
+    "titulo": "Sacar sem ficar negativo",
+    "texto": "O saque tem uma regra a mais: não dá pra tirar mais do que tem.",
+    "lang": "java",
+    "arquivo": "Banco.java",
+    "codigo": "if (valor > saldo) {\n    System.out.println(\"Saldo insuficiente.\");\n    return;\n}\nsaldo -= valor;\nextrato.add(String.format(\"- R$ %.2f  saque\", valor));",
+    "enunciado": "Com saldo de R$ 100, um saque de R$ 150 faz o quê?",
+    "opcoes": [
+     "Deixa o saldo em -50",
+     "Mostra \"Saldo insuficiente.\" e nada muda",
+     "Saca só os 100"
+    ],
+    "certa": 1,
+    "explica": "150 é maior que 100, então o if para o saque antes do saldo -= valor."
+   }
   },
   {
    "slug": "gastos",
@@ -460,7 +652,23 @@
     "Limite por categoria com alerta",
     "Exportar pra planilha",
     "Gráfico de pizza no navegador"
-   ]
+   ],
+   "exercicio": {
+    "passo": 1,
+    "titulo": "Uma lista de gastos",
+    "texto": "Cada gasto é um par: categoria e valor. Dinheiro em C# usa decimal, que não erra centavo. O CultureInfo pt-BR faz 52,90 e R$ funcionarem do nosso jeito.",
+    "lang": "cs",
+    "arquivo": "Program.cs",
+    "codigo": "using System.Globalization;\n\nConsole.InputEncoding = System.Text.Encoding.UTF8;\nConsole.OutputEncoding = System.Text.Encoding.UTF8;\nvar br = new CultureInfo(\"pt-BR\");\nvar gastos = new List<(string Categoria, decimal Valor)>();",
+    "enunciado": "Por que decimal e não double pra dinheiro?",
+    "opcoes": [
+     "decimal não erra centavos nas contas",
+     "decimal é mais curto de escrever",
+     "double não existe em C#"
+    ],
+    "certa": 0,
+    "explica": "double guarda número em binário e às vezes 0,1 + 0,2 não dá exatamente 0,3. decimal dá."
+   }
   },
   {
    "slug": "clima",
@@ -497,7 +705,23 @@
     "Alerta de chuva forte",
     "Gráfico da semana",
     "Versão web com a sua localização"
-   ]
+   ],
+   "exercicio": {
+    "passo": 4,
+    "titulo": "Os 5 dias e os emojis",
+    "texto": "A API manda um número pra cada tipo de tempo. O switch traduz: 0 é céu limpo, 95 pra cima é trovoada. O laço mostra os 5 dias com máxima e mínima.",
+    "lang": "cs",
+    "arquivo": "Program.cs",
+    "codigo": "static string Descreve(int codigo) => codigo switch\n{\n    0 => \"☀️ céu limpo\",\n    1 or 2 => \"⛅ poucas nuvens\",\n    3 => \"☁️ nublado\",\n    45 or 48 => \"🌫️ neblina\",\n    >= 51 and <= 67 => \"🌧️ chuva\",\n    >= 71 and <= 77 => \"❄️ neve\",\n    >= 80 and <= 82 => \"🌦️ pancadas\",\n    >= 95 => \"⛈️ trovoada\",\n    _ => \"🌡️ variado\",\n};",
+    "enunciado": "O código 0 significa o quê?",
+    "opcoes": [
+     "Céu limpo",
+     "Chuva forte",
+     "Erro na API"
+    ],
+    "certa": 0,
+    "explica": "É a primeira linha do switch: 0 vira \"☀️ céu limpo\"."
+   }
   },
   {
    "slug": "financeiro",
@@ -530,7 +754,23 @@
     "Metas por categoria",
     "Lançar pelo celular",
     "Gráfico no navegador"
-   ]
+   ],
+   "exercicio": {
+    "passo": 3,
+    "titulo": "Quanto sobrou",
+    "texto": "O CASE olha cada linha: se é entrada, soma o valor; se é saída, soma o valor negativo. No fim sobra o saldo.",
+    "lang": "sql",
+    "arquivo": "financeiro.sql",
+    "codigo": "SELECT ROUND(SUM(CASE WHEN tipo = 'entrada'\n  THEN valor ELSE -valor END), 2) AS saldo\nFROM lancamentos;",
+    "enunciado": "O que o CASE faz nessa conta?",
+    "opcoes": [
+     "Soma as entradas e subtrai as saídas",
+     "Ordena as linhas",
+     "Conta quantas linhas tem"
+    ],
+    "certa": 0,
+    "explica": "Saída vira -valor, então somar tudo já dá entradas menos saídas."
+   }
   }
  ],
  "proximos": []

@@ -50,6 +50,55 @@
           <div class="pcard__txt pj-destaque__txt"><span class="pcard__tipo">Finanças</span><h3>💰 Controle de gastos</h3><p>C# · 40 linhas</p></div>
         </div>
 
+
+        <div class="pj-ex" data-exercicio data-certa="0">
+          <span class="badge badge--purple">Passo 1 de 5 · grátis</span>
+          <h2 class="pj-h2">🧠 Uma lista de gastos</h2>
+          <p class="pj-ex__texto">Cada gasto é um par: categoria e valor. Dinheiro em C# usa decimal, que não erra centavo. O CultureInfo pt-BR faz 52,90 e R$ funcionarem do nosso jeito.</p>
+          <div class="codigo codigo--cs">
+            <div class="codigo__topo"><img src="../../assets/learn/csharp.webp" alt="" />Program.cs</div>
+            <pre><code data-lang="cs">using System.Globalization;
+
+Console.InputEncoding = System.Text.Encoding.UTF8;
+Console.OutputEncoding = System.Text.Encoding.UTF8;
+var br = new CultureInfo(&quot;pt-BR&quot;);
+var gastos = new List&lt;(string Categoria, decimal Valor)&gt;();</code></pre>
+          </div>
+          <p class="pj-ex__pergunta">Por que decimal e não double pra dinheiro?</p>
+          <div class="pj-ex__ops">
+            <button type="button" class="pj-ex__op" data-op="0">decimal não erra centavos nas contas</button>
+            <button type="button" class="pj-ex__op" data-op="1">decimal é mais curto de escrever</button>
+            <button type="button" class="pj-ex__op" data-op="2">double não existe em C#</button>
+          </div>
+          <div class="pj-ex__fim" data-ex-fim hidden>
+            <p class="pj-ex__veredito" data-ex-veredito></p>
+            <p class="pj-ex__explica">double guarda número em binário e às vezes 0,1 + 0,2 não dá exatamente 0,3. decimal dá.</p>
+            <p class="pj-ex__clube">Esse é 1 dos 5 passos desse projeto no CondeClub. Cada um com explicação, um bloco de código e um exercício assim.</p>
+            <a href="#plano-anual" class="btn btn--primary">Quero fazer os 5 passos</a>
+          </div>
+        </div>
+        <script>
+          (function () {
+            var cx = document.querySelector('[data-exercicio]'); if (!cx) return;
+            var certa = cx.getAttribute('data-certa');
+            var ops = cx.querySelectorAll('[data-op]');
+            ops.forEach(function (b) {
+              b.addEventListener('click', function () {
+                if (cx.classList.contains('is-feito')) return;
+                cx.classList.add('is-feito');
+                var acertou = b.getAttribute('data-op') === certa;
+                ops.forEach(function (o) {
+                  o.disabled = true;
+                  if (o.getAttribute('data-op') === certa) o.classList.add('is-certa');
+                });
+                if (!acertou) b.classList.add('is-errada');
+                cx.querySelector('[data-ex-veredito]').textContent = acertou ? '✅ Acertou!' : '❌ Quase. A certa é a verde.';
+                cx.querySelector('[data-ex-fim]').hidden = false;
+              });
+            });
+          })();
+        </script>
+
         <div class="pj-codigo">
           <h2 class="pj-h2">💻 O código</h2>
           <p class="pj-como">Com o .NET 9 instalado, salva os dois arquivos numa pasta e roda <b>dotnet run</b> dentro dela.</p>
@@ -164,6 +213,7 @@ Console.WriteLine($&quot;\nTotal do mês: {total.ToString(&quot;C&quot;, br)}&qu
           </div>
         </div>
         <p class="pj-planos__fim">7 dias de garantia nos dois planos · <a href="../../">Ver tudo que tem no clube</a></p>
+        <p class="pj-planos__fim pj-planos__acesso">Pagou, entrou: é só usar o mesmo e-mail da compra. Você recebe um código de 6 dígitos na hora, sem senha.</p>
         </div>
       </div>
     </section>

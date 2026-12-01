@@ -50,6 +50,52 @@
           <div class="pcard__txt pj-destaque__txt"><span class="pcard__tipo">Inteligência artificial</span><h3>💬 Chat de IA no seu PC</h3><p>Python · 19 linhas · feito no canal em 28/11</p></div>
         </div>
 
+
+        <div class="pj-ex" data-exercicio data-certa="0">
+          <span class="badge badge--purple">Passo 5 de 6 · grátis</span>
+          <h2 class="pj-h2">🧠 Guardar a resposta</h2>
+          <p class="pj-ex__texto">A resposta volta em JSON. O texto fica dentro de message e depois content. Ele entra na lista também, agora com o papel assistant, e a função devolve o texto pra quem chamou.</p>
+          <div class="codigo codigo--py">
+            <div class="codigo__topo"><img src="../../assets/learn/python.webp" alt="" />chat.py</div>
+            <pre><code data-lang="py">resposta = r.json()['message']['content']
+historico.append({'role': 'assistant', 'content': resposta})
+return resposta</code></pre>
+          </div>
+          <p class="pj-ex__pergunta">Por que guardar a resposta da IA na lista?</p>
+          <div class="pj-ex__ops">
+            <button type="button" class="pj-ex__op" data-op="0">Pra na próxima pergunta ela saber o que já respondeu</button>
+            <button type="button" class="pj-ex__op" data-op="1">Pra o programa ficar mais rápido</button>
+            <button type="button" class="pj-ex__op" data-op="2">Não precisa, é enfeite</button>
+          </div>
+          <div class="pj-ex__fim" data-ex-fim hidden>
+            <p class="pj-ex__veredito" data-ex-veredito></p>
+            <p class="pj-ex__explica">Se só as suas perguntas fossem guardadas, a IA não saberia o que ela mesma disse antes.</p>
+            <p class="pj-ex__clube">Esse é 1 dos 6 passos desse projeto no CondeClub. Cada um com explicação, um bloco de código e um exercício assim.</p>
+            <a href="#plano-anual" class="btn btn--primary">Quero fazer os 6 passos</a>
+          </div>
+        </div>
+        <script>
+          (function () {
+            var cx = document.querySelector('[data-exercicio]'); if (!cx) return;
+            var certa = cx.getAttribute('data-certa');
+            var ops = cx.querySelectorAll('[data-op]');
+            ops.forEach(function (b) {
+              b.addEventListener('click', function () {
+                if (cx.classList.contains('is-feito')) return;
+                cx.classList.add('is-feito');
+                var acertou = b.getAttribute('data-op') === certa;
+                ops.forEach(function (o) {
+                  o.disabled = true;
+                  if (o.getAttribute('data-op') === certa) o.classList.add('is-certa');
+                });
+                if (!acertou) b.classList.add('is-errada');
+                cx.querySelector('[data-ex-veredito]').textContent = acertou ? '✅ Acertou!' : '❌ Quase. A certa é a verde.';
+                cx.querySelector('[data-ex-fim]').hidden = false;
+              });
+            });
+          })();
+        </script>
+
         <div class="pj-codigo">
           <h2 class="pj-h2">💻 O código</h2>
           <p class="pj-como">Instala o <b>Ollama</b> (ollama.com) e baixa o modelo com <b>ollama pull llama3.2</b>. Depois instala a biblioteca com <b>pip install requests</b> e roda <b>python chat.py</b>.</p>
@@ -127,6 +173,7 @@ while True:
           </div>
         </div>
         <p class="pj-planos__fim">7 dias de garantia nos dois planos · <a href="../../">Ver tudo que tem no clube</a></p>
+        <p class="pj-planos__fim pj-planos__acesso">Pagou, entrou: é só usar o mesmo e-mail da compra. Você recebe um código de 6 dígitos na hora, sem senha.</p>
         </div>
       </div>
     </section>
