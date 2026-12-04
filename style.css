@@ -1843,7 +1843,7 @@ a.pcard__capa:hover img { transform: scale(1.05); }
   border: 2px solid transparent;
   box-shadow: -10px 0 26px -14px rgba(249, 115, 22, .75), 10px 0 26px -14px rgba(16, 185, 129, .75);
 }
-.track__card--ia img { width: 72px; filter: drop-shadow(0 0 10px rgba(249, 115, 22, .35)); }
+.track__card--ia img { width: 84px; height: 84px; margin: -8px auto 4px; object-fit: contain; filter: drop-shadow(0 0 10px rgba(249, 115, 22, .35)); }
 .track__status--ia { color: #fff; background: linear-gradient(90deg, rgba(249,115,22,.35), rgba(16,185,129,.35)); border-color: rgba(255,255,255,.25); }
 .tracks__grid .track__card:last-child:nth-child(odd) { grid-column: 1 / -1; }
 @media (min-width: 640px) {
