@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jogo do come-come em JavaScript: o código do vídeo | CondeClub</title>
+  <meta name="description" content="O come-come que foge dos fantasmas no labirinto, no estilo Pac-Man, em 89 linhas de JavaScript." />
+  <meta property="og:title" content="Jogo do come-come em JavaScript: o código do vídeo | CondeClub" />
+  <meta property="og:description" content="O come-come que foge dos fantasmas no labirinto, no estilo Pac-Man, em 89 linhas de JavaScript." />
+  <link rel="icon" type="image/png" href="../../assets/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../style.css" />
+  <link rel="stylesheet" href="../../projetos/projetos.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="container header__inner">
+      <a href="../../"><img src="../../assets/logo.webp" alt="Logo CondeClub" class="header__logo" width="120" height="30" /></a>
+      <nav class="header__nav" aria-label="Navegação principal">
+        <a href="../../projetos/">Projetos</a>
+        <a href="../../#trilhas">Trilhas</a>
+        <a href="../../#ia">IA</a>
+      </nav>
+      <div class="header__actions">
+        <a href="https://condeclub.pages.dev/" class="header__login">Já sou membro</a>
+        <a href="#plano-anual" class="btn btn--primary btn--sm">Ver planos</a>
+      </div>
+    </div>
+  </header>
+  <main>
+
+    <section class="section pj-hero">
+      <div class="container">
+        <span class="badge badge--purple">Projeto do vídeo</span>
+        <h1 class="hero__title pj-titulo">👻 Jogo do come-come em <span class="accent">JavaScript</span></h1>
+        <p class="hero__subtitle">O come-come que foge dos fantasmas no labirinto, no estilo Pac-Man, em 89 linhas de JavaScript. Joga, copia o código e roda no seu computador. É seu.</p>
+      </div>
+    </section>
+
+    <section class="section pj-corpo">
+      <div class="container">
+        <div class="pcard pj-destaque" style="--c:#f7df1e">
+          <img class="pcard__lang" src="../../assets/learn/javascript.webp" alt="JavaScript" width="72" height="72" />
+          <button type="button" class="pcard__capa pj-capa" data-jogo="projetos/jogos/comecome/" data-titulo="Jogo do come-come" aria-label="Jogar Jogo do come-come">
+            <img src="../../assets/clube/capa2-comecome.webp" alt="" width="720" height="480" />
+            <span class="proj__play">▶ Jogar aqui</span>
+          </button>
+          <div class="pcard__txt pj-destaque__txt"><span class="pcard__tipo">Jogo</span><h3>👻 Jogo do come-come</h3><p>JavaScript · 89 linhas · feito no canal em 03/12</p></div>
+        </div>
+
+
+        <div class="pj-ex" data-exercicio data-certa="1">
+          <span class="badge badge--purple">Passo 5 de 8 · grátis</span>
+          <h2 class="pj-h2">🧠 O fantasma que persegue</h2>
+          <p class="pj-ex__texto">O coração do jogo. O fantasma olha as casas vizinhas livres e vai pra que fica mais perto do alvo (medido com Math.hypot). Ele nunca dá ré. O vermelho mira em você; o rosa mira 4 casas na sua frente, pra te cercar.</p>
+          <div class="codigo codigo--js">
+            <div class="codigo__topo"><img src="../../assets/learn/javascript.webp" alt="" />comecome.js</div>
+            <pre><code data-lang="js">function andaFantasma(f) {
+  const alvoX = pac.x + pac.dx * f.frente, alvoY = pac.y + pac.dy * f.frente
+  let perto = Infinity, vx = 0, vy = 0
+  for (const [dx, dy] of Object.values(TECLAS)) {
+    if (!livre(f.x + dx, f.y + dy)) continue
+    if (dx === -f.dx &amp;&amp; dy === -f.dy) continue
+    const d = Math.hypot(f.x + dx - alvoX, f.y + dy - alvoY)
+    if (d &lt; perto) { perto = d; vx = dx; vy = dy }
+  }
+  f.dx = vx; f.dy = vy; f.x += vx; f.y += vy
+}</code></pre>
+          </div>
+          <p class="pj-ex__pergunta">O que faz o fantasma rosa te cercar em vez de vir atrás de você?</p>
+          <div class="pj-ex__ops">
+            <button type="button" class="pj-ex__op" data-op="0">A cor dele</button>
+            <button type="button" class="pj-ex__op" data-op="1">O frente: 4, que move o alvo 4 casas na direção em que você anda</button>
+            <button type="button" class="pj-ex__op" data-op="2">O Math.hypot</button>
+          </div>
+          <div class="pj-ex__fim" data-ex-fim hidden>
+            <p class="pj-ex__veredito" data-ex-veredito></p>
+            <p class="pj-ex__explica">O alvo é a sua posição mais a sua direção vezes frente. No vermelho frente é 0, então o alvo é você.</p>
+            <p class="pj-ex__clube">Esse é 1 dos 8 passos desse jogo no CondeClub. Cada um com explicação, um bloco de código e um exercício assim.</p>
+            <a href="#plano-anual" class="btn btn--primary">Quero fazer os 8 passos</a>
+          </div>
+        </div>
+        <script>
+          (function () {
+            var cx = document.querySelector('[data-exercicio]'); if (!cx) return;
+            var certa = cx.getAttribute('data-certa');
+            var ops = cx.querySelectorAll('[data-op]');
+            ops.forEach(function (b) {
+              b.addEventListener('click', function () {
+                if (cx.classList.contains('is-feito')) return;
+                cx.classList.add('is-feito');
+                var acertou = b.getAttribute('data-op') === certa;
+                ops.forEach(function (o) {
+                  o.disabled = true;
+                  if (o.getAttribute('data-op') === certa) o.classList.add('is-certa');
+                });
+                if (!acertou) b.classList.add('is-errada');
+                cx.querySelector('[data-ex-veredito]').textContent = acertou ? '✅ Acertou!' : '❌ Quase. A certa é a verde.';
+                cx.querySelector('[data-ex-fim]').hidden = false;
+              });
+            });
+          })();
+        </script>
+
+        <div class="pj-codigo">
+          <h2 class="pj-h2">💻 O código</h2>
+          <p class="pj-como">Cria uma pasta, salva os dois arquivos com esses nomes e abre o <b>index.html</b> no navegador.</p>
+          <div class="pj-arquivos">
+          <div class="codigo codigo--html">
+            <div class="codigo__topo"><img src="../../assets/logo-html.webp" alt="" />index.html<button type="button" data-copiar="cod-0">Copiar</button></div>
+            <pre><code id="cod-0" data-lang="html">&lt;!doctype html&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;title&gt;Come-come&lt;/title&gt;
+&lt;style&gt;
+  body { background: #05051a; text-align: center; }
+  canvas { border: 4px solid #2a3cff; border-radius: 12px; }
+&lt;/style&gt;
+&lt;canvas id=&quot;tela&quot;&gt;&lt;/canvas&gt;
+&lt;script src=&quot;comecome.js&quot;&gt;&lt;/script&gt;</code></pre>
+          </div>
+          <div class="codigo codigo--js">
+            <div class="codigo__topo"><img src="../../assets/learn/javascript.webp" alt="" />comecome.js<button type="button" data-copiar="cod-1">Copiar</button></div>
+            <pre><code id="cod-1" data-lang="js">const MAPA = [
+  '###################',
+  '#........#........#',
+  '#.##.###.#.###.##.#',
+  '#.................#',
+  '#.##.#.#####.#.##.#',
+  '#....#...#...#....#',
+  '#.##.###.#.###.##.#',
+  '#.................#',
+  '#.##.###.#.###.##.#',
+  '#........#........#',
+  '###################',
+]
+const T = 40
+const tela = document.getElementById('tela')
+const g = tela.getContext('2d')
+tela.width = MAPA[0].length * T
+tela.height = MAPA.length * T
+const livre = (x, y) =&gt; MAPA[y][x] !== '#'
+const TECLAS = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0] }
+let pac, fantasmas, bolinhas, fim
+
+function comeca() {
+  pac = { x: 9, y: 7, dx: 0, dy: 0, qx: 0, qy: 0 }
+  fantasmas = [{ x: 1, y: 1, dx: 0, dy: 0, cor: '#ff4d4d', frente: 0 },
+               { x: 17, y: 1, dx: 0, dy: 0, cor: '#ff9ad5', frente: 4 }]
+  bolinhas = new Set()
+  MAPA.forEach((linha, y) =&gt; [...linha].forEach((c, x) =&gt; c === '.' &amp;&amp; bolinhas.add(x + ',' + y)))
+  fim = ''
+}
+
+function andaPac() {
+  if (livre(pac.x + pac.qx, pac.y + pac.qy)) { pac.dx = pac.qx; pac.dy = pac.qy }
+  if (livre(pac.x + pac.dx, pac.y + pac.dy)) { pac.x += pac.dx; pac.y += pac.dy }
+  bolinhas.delete(pac.x + ',' + pac.y)
+}
+
+function andaFantasma(f) {
+  const alvoX = pac.x + pac.dx * f.frente, alvoY = pac.y + pac.dy * f.frente
+  let perto = Infinity, vx = 0, vy = 0
+  for (const [dx, dy] of Object.values(TECLAS)) {
+    if (!livre(f.x + dx, f.y + dy)) continue
+    if (dx === -f.dx &amp;&amp; dy === -f.dy) continue
+    const d = Math.hypot(f.x + dx - alvoX, f.y + dy - alvoY)
+    if (d &lt; perto) { perto = d; vx = dx; vy = dy }
+  }
+  f.dx = vx; f.dy = vy; f.x += vx; f.y += vy
+}
+
+const pegou = () =&gt; fantasmas.some((f) =&gt; f.x === pac.x &amp;&amp; f.y === pac.y)
+
+function passo() {
+  if (fim) return
+  andaPac()
+  if (!pegou()) fantasmas.forEach(andaFantasma)
+  if (pegou()) fim = 'Te peguei!'
+  else if (!bolinhas.size) fim = 'Você ganhou!'
+  desenha()
+}
+
+function desenha() {
+  g.fillStyle = '#000'
+  g.fillRect(0, 0, tela.width, tela.height)
+  MAPA.forEach((linha, y) =&gt; [...linha].forEach((c, x) =&gt; {
+    g.fillStyle = c === '#' ? '#2a3cff' : '#ffd9a8'
+    if (c === '#') g.fillRect(x * T + 4, y * T + 4, T - 8, T - 8)
+    else if (bolinhas.has(x + ',' + y)) g.fillRect(x * T + 17, y * T + 17, 6, 6)
+  }))
+  const a = Math.atan2(pac.dy, pac.dx), cx = pac.x * T + T / 2, cy = pac.y * T + T / 2
+  g.fillStyle = '#ffe600'
+  g.beginPath()
+  g.moveTo(cx, cy)
+  g.arc(cx, cy, 16, a + 0.6, a - 0.6)
+  g.fill()
+  for (const f of fantasmas) {
+    g.fillStyle = f.cor
+    g.beginPath()
+    g.arc(f.x * T + 20, f.y * T + 18, 15, Math.PI, 0)
+    g.rect(f.x * T + 5, f.y * T + 18, 30, 16)
+    g.fill()
+    g.fillStyle = '#fff'
+    g.fillRect(f.x * T + 11, f.y * T + 12, 7, 9)
+    g.fillRect(f.x * T + 22, f.y * T + 12, 7, 9)
+  }
+  g.fillStyle = '#fff'
+  g.font = 'bold 44px sans-serif'
+  g.textAlign = 'center'
+  g.fillText(fim, tela.width / 2, tela.height / 2 + 14)
+}
+
+document.onkeydown = (e) =&gt; {
+  if (fim) return comeca()
+  if (TECLAS[e.key]) [pac.qx, pac.qy] = TECLAS[e.key]
+}
+comeca()
+setInterval(passo, 160)</code></pre>
+          </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-arrow pj-seta">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <polyline points="6 9 12 15 18 9"/>
+      </svg>
+    </div>
+
+    <section class="section">
+      <div class="container">
+        <div class="pricing__card pricing__card--main pj-oferta">
+          <img class="pj-oferta__lang" src="../../assets/learn/javascript.webp" alt="JavaScript" width="120" height="120" />
+          <span class="badge badge--purple">Copiar é grátis. Saber fazer é do clube.</span>
+          <h2 class="section__title">Esse jogo é <span class="accent">JavaScript</span>. Aprende do zero no CondeClub.</h2>
+          <p class="section__subtitle">Começa pela trilha de JavaScript no estilo Duolingo e depois faz esse projeto passo a passo, na mão ou com IA.</p>
+          <ul class="pricing__benefits pj-lista">
+            <li>🧩 Trilha de JavaScript do zero, com exercício e correção na hora</li>
+            <li>✍️ Esse jogo do come-come em 8 passos, um bloco por vez</li>
+            <li>🤖 A versão com IA: o pedido certo pro Claude ou pro ChatGPT e o que conferir</li>
+            <li>🏆 A versão completa: placar e recorde salvo, bolinha grande que deixa os fantasmas azuis, vidas, túnel nas laterais, som ao comer</li>
+            <li>🚀 Um projeto novo toda semana e mais 6 trilhas: IA, Lógica, SQL, Python, Java e C#</li>
+          </ul>
+        </div>
+
+        <div id="planos">
+        <h2 class="pj-h2 pj-planos__titulo">Escolha seu plano do CondeClub</h2>
+        <p class="pj-planos__sub">O CondeClub Learn é o clube de programação e IA do conde.count. Os dois planos liberam tudo. Muda só o jeito de pagar.</p>
+        <div class="pricing__grid pricing__grid--duo pj-planos">
+          <div class="pricing__card pricing__card--main pricing__card--anual" id="plano-anual" data-folga="150">
+            <span class="pricing__seal">Mais vantajoso · economize até 58%</span>
+            <h3>Anual</h3>
+            <p class="pricing__was">De <s>R$ 19,90</s> por</p>
+            <p class="pricing__price"><small class="pricing__vezes">12x</small> R$ 10,34<span>/mês*</span></p>
+            <p class="pricing__price-note">ou <b>R$ 100 à vista por ano</b></p>
+            <p class="pricing__asterisco">*Parcelado no cartão: 12x de R$ 10,34, total de R$ 124,08, com juros da Kiwify de 3,49% ao mês (50,9% ao ano). À vista: R$ 100. A cobrança é uma vez por ano.</p>
+            <a href="https://pay.kiwify.com.br/AaVx51e" class="btn btn--primary btn--lg" data-checkout="condeclub-anual" data-onde="projeto-comecome-anual">Quero o plano anual</a>
+          </div>
+          <div class="pricing__card pricing__card--mensal">
+            <h3>Mensal</h3>
+            <p class="pricing__price">R$ 19,90<span>/mês</span></p>
+            <p class="pricing__price-note">Menos de R$ 0,70 por dia. Cancele quando quiser.</p>
+            <a href="https://pay.kiwify.com.br/zeHjPOA" class="btn btn--outline btn--lg" data-checkout="condeclub" data-onde="projeto-comecome-mensal">Assinar o mensal</a>
+          </div>
+        </div>
+        <p class="pj-planos__fim">7 dias de garantia nos dois planos · <a href="../../">Ver tudo que tem no clube</a></p>
+        <p class="pj-planos__fim pj-planos__acesso">Pagou, entrou: é só usar o mesmo e-mail da compra. Você recebe um código de 6 dígitos na hora, sem senha.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2 class="pj-h2">🎮 Outros projetos</h2>
+        <div class="pcards">
+        <article class="pcard" style="--c:#4b8bbe">
+          <img class="pcard__lang" src="../../assets/learn/python.webp" alt="Python" width="72" height="72" loading="lazy" />
+          <a class="pcard__capa" href="../chat-ia/" aria-label="Testar Chat de IA no seu PC e ver o código"><img src="../../assets/clube/capa2-chat-ia.webp" alt="" width="720" height="480" loading="lazy" /><span class="proj__play">▶ Testar</span></a>
+          <div class="pcard__txt"><span class="pcard__tipo">Inteligência artificial</span><h3>💬 Chat de IA no seu PC</h3><p>Python · 19 linhas · 6 passos</p><a class="pcard__ver" href="../chat-ia/">Testar e ver o código →</a></div>
+        </article>
+        <article class="pcard" style="--c:#f7df1e">
+          <img class="pcard__lang" src="../../assets/learn/javascript.webp" alt="JavaScript" width="72" height="72" loading="lazy" />
+          <a class="pcard__capa" href="../velha/" aria-label="Jogar Jogo da velha que nunca perde e ver o código"><img src="../../assets/clube/capa2-velha.webp" alt="" width="720" height="480" loading="lazy" /><span class="proj__play">▶ Jogar</span></a>
+          <div class="pcard__txt"><span class="pcard__tipo">Jogo</span><h3>⭕ Jogo da velha que nunca perde</h3><p>JavaScript · 52 linhas · 7 passos</p><a class="pcard__ver" href="../velha/">Jogar e ver o código →</a></div>
+        </article>
+        <article class="pcard" style="--c:#f7df1e">
+          <img class="pcard__lang" src="../../assets/learn/javascript.webp" alt="JavaScript" width="72" height="72" loading="lazy" />
+          <a class="pcard__capa" href="../forca/" aria-label="Jogar Jogo da forca e ver o código"><img src="../../assets/clube/capa2-forca.webp" alt="" width="720" height="480" loading="lazy" /><span class="proj__play">▶ Jogar</span></a>
+          <div class="pcard__txt"><span class="pcard__tipo">Jogo</span><h3>🪢 Jogo da forca</h3><p>JavaScript · 58 linhas · 8 passos</p><a class="pcard__ver" href="../forca/">Jogar e ver o código →</a></div>
+        </article>
+        <article class="pcard" style="--c:#4b8bbe">
+          <img class="pcard__lang" src="../../assets/learn/python.webp" alt="Python" width="72" height="72" loading="lazy" />
+          <a class="pcard__capa" href="../cinco-letras/" aria-label="Jogar Jogo das cinco letras e ver o código"><img src="../../assets/clube/capa2-cinco-letras.webp" alt="" width="720" height="480" loading="lazy" /><span class="proj__play">▶ Jogar</span></a>
+          <div class="pcard__txt"><span class="pcard__tipo">Jogo</span><h3>🟩 Jogo das cinco letras</h3><p>Python · 32 linhas · 7 passos</p><a class="pcard__ver" href="../cinco-letras/">Jogar e ver o código →</a></div>
+        </article>
+        <article class="pcard" style="--c:#f7df1e">
+          <img class="pcard__lang" src="../../assets/learn/javascript.webp" alt="JavaScript" width="72" height="72" loading="lazy" />
+          <a class="pcard__capa" href="../passarinho/" aria-label="Jogar Jogo do passarinho e ver o código"><img src="../../assets/clube/capa2-passarinho.webp" alt="" width="720" height="480" loading="lazy" /><span class="proj__play">▶ Jogar</span></a>
+          <div class="pcard__txt"><span class="pcard__tipo">Jogo</span><h3>🐤 Jogo do passarinho</h3><p>JavaScript · 71 linhas · 8 passos</p><a class="pcard__ver" href="../passarinho/">Jogar e ver o código →</a></div>
+        </article>
+        <article class="pcard" style="--c:#4b8bbe">
+          <img class="pcard__lang" src="../../assets/learn/python.webp" alt="Python" width="72" height="72" loading="lazy" />
+          <a class="pcard__capa" href="../dinossauro/" aria-label="Jogar Jogo do dinossauro e ver o código"><img src="../../assets/clube/capa2-dinossauro.webp" alt="" width="720" height="480" loading="lazy" /><span class="proj__play">▶ Jogar</span></a>
+          <div class="pcard__txt"><span class="pcard__tipo">Jogo</span><h3>🦖 Jogo do dinossauro</h3><p>Python · 60 linhas · 8 passos</p><a class="pcard__ver" href="../dinossauro/">Jogar e ver o código →</a></div>
+        </article>
+        <article class="pcard" style="--c:#f7df1e">
+          <img class="pcard__lang" src="../../assets/learn/javascript.webp" alt="JavaScript" width="72" height="72" loading="lazy" />
+          <a class="pcard__capa" href="../blocos/" aria-label="Jogar Jogo dos blocos e ver o código"><img src="../../assets/clube/capa2-blocos.webp" alt="" width="720" height="480" loading="lazy" /><span class="proj__play">▶ Jogar</span></a>
+          <div class="pcard__txt"><span class="pcard__tipo">Jogo</span><h3>🧱 Jogo dos blocos</h3><p>JavaScript · 54 linhas · 7 passos</p><a class="pcard__ver" href="../blocos/">Jogar e ver o código →</a></div>
+        </article>
+        <article class="pcard" style="--c:#f7df1e">
+          <img class="pcard__lang" src="../../assets/learn/javascript.webp" alt="JavaScript" width="72" height="72" loading="lazy" />
+          <a class="pcard__capa" href="../cobrinha/" aria-label="Jogar Jogo da cobrinha e ver o código"><img src="../../assets/clube/capa2-cobrinha.webp" alt="" width="720" height="480" loading="lazy" /><span class="proj__play">▶ Jogar</span></a>
+          <div class="pcard__txt"><span class="pcard__tipo">Jogo</span><h3>🐍 Jogo da cobrinha</h3><p>JavaScript · 36 linhas · 9 passos</p><a class="pcard__ver" href="../cobrinha/">Jogar e ver o código →</a></div>
+        </article>
+        <article class="pcard" style="--c:#4b8bbe">
+          <img class="pcard__lang" src="../../assets/learn/python.webp" alt="Python" width="72" height="72" loading="lazy" />
+          <a class="pcard__capa" href="../chatbot/" aria-label="Testar Chatbot com IA e ver o código"><img src="../../assets/clube/capa2-chatbot.webp" alt="" width="720" height="480" loading="lazy" /><span class="proj__play">▶ Testar</span></a>
+          <div class="pcard__txt"><span class="pcard__tipo">Inteligência artificial</span><h3>🤖 Chatbot com IA</h3><p>Python · 31 linhas · 5 passos</p><a class="pcard__ver" href="../chatbot/">Testar e ver o código →</a></div>
+        </article>
+        <article class="pcard" style="--c:#4b8bbe">
+          <img class="pcard__lang" src="../../assets/learn/python.webp" alt="Python" width="72" height="72" loading="lazy" />
+          <a class="pcard__capa" href="../organizador/" aria-label="Testar Organizador automático e ver o código"><img src="../../assets/clube/capa2-organizador.webp" alt="" width="720" height="480" loading="lazy" /><span class="proj__play">▶ Testar</span></a>
+          <div class="pcard__txt"><span class="pcard__tipo">Automação</span><h3>📂 Organizador automático</h3><p>Python · 32 linhas · 5 passos</p><a class="pcard__ver" href="../organizador/">Testar e ver o código →</a></div>
+        </article>
+        <article class="pcard" style="--c:#f89820">
+          <img class="pcard__lang" src="../../assets/learn/java.webp" alt="Java" width="72" height="72" loading="lazy" />
+          <a class="pcard__capa" href="../pomodoro/" aria-label="Testar Timer Pomodoro e ver o código"><img src="../../assets/clube/capa2-pomodoro.webp" alt="" width="720" height="480" loading="lazy" /><span class="proj__play">▶ Testar</span></a>
+          <div class="pcard__txt"><span class="pcard__tipo">Produtividade</span><h3>🍅 Timer Pomodoro</h3><p>Java · 59 linhas · 5 passos</p><a class="pcard__ver" href="../pomodoro/">Testar e ver o código →</a></div>
+        </article>
+        <article class="pcard" style="--c:#f89820">
+          <img class="pcard__lang" src="../../assets/learn/java.webp" alt="Java" width="72" height="72" loading="lazy" />
+          <a class="pcard__capa" href="../banco/" aria-label="Testar Mini sistema bancário e ver o código"><img src="../../assets/clube/capa2-banco.webp" alt="" width="720" height="480" loading="lazy" /><span class="proj__play">▶ Testar</span></a>
+          <div class="pcard__txt"><span class="pcard__tipo">Sistema</span><h3>🏦 Mini sistema bancário</h3><p>Java · 64 linhas · 5 passos</p><a class="pcard__ver" href="../banco/">Testar e ver o código →</a></div>
+        </article>
+        <article class="pcard" style="--c:#a179dc">
+          <img class="pcard__lang" src="../../assets/learn/csharp.webp" alt="C#" width="72" height="72" loading="lazy" />
+          <a class="pcard__capa" href="../gastos/" aria-label="Testar Controle de gastos e ver o código"><img src="../../assets/clube/capa2-gastos.webp" alt="" width="720" height="480" loading="lazy" /><span class="proj__play">▶ Testar</span></a>
+          <div class="pcard__txt"><span class="pcard__tipo">Finanças</span><h3>💰 Controle de gastos</h3><p>C# · 40 linhas · 5 passos</p><a class="pcard__ver" href="../gastos/">Testar e ver o código →</a></div>
+        </article>
+        <article class="pcard" style="--c:#a179dc">
+          <img class="pcard__lang" src="../../assets/learn/csharp.webp" alt="C#" width="72" height="72" loading="lazy" />
+          <a class="pcard__capa" href="../clima/" aria-label="Testar App do clima e ver o código"><img src="../../assets/clube/capa2-clima.webp" alt="" width="720" height="480" loading="lazy" /><span class="proj__play">▶ Testar</span></a>
+          <div class="pcard__txt"><span class="pcard__tipo">API</span><h3>🌦️ App do clima</h3><p>C# · 47 linhas · 4 passos</p><a class="pcard__ver" href="../clima/">Testar e ver o código →</a></div>
+        </article>
+        <article class="pcard" style="--c:#4b8dff">
+          <img class="pcard__lang" src="../../assets/learn/sql.webp" alt="SQL" width="72" height="72" loading="lazy" />
+          <a class="pcard__capa" href="../financeiro/" aria-label="Testar Controle financeiro em SQL e ver o código"><img src="../../assets/clube/capa2-financeiro.webp" alt="" width="720" height="480" loading="lazy" /><span class="proj__play">▶ Testar</span></a>
+          <div class="pcard__txt"><span class="pcard__tipo">Banco de dados</span><h3>📊 Controle financeiro em SQL</h3><p>SQL · 29 linhas · 4 passos</p><a class="pcard__ver" href="../financeiro/">Testar e ver o código →</a></div>
+        </article>
+        </div>
+      </div>
+    </section>
+
+  </main>
+  <footer class="footer">
+    <div class="container footer__inner">
+      <img src="../../assets/logo.webp" alt="Logo conde.count" class="footer__logo" width="100" height="26" loading="lazy" />
+      <a href="../../" class="footer__login">Conheça o CondeClub</a>
+      <a href="https://condeclub.pages.dev/" class="footer__login">Já é membro? Entrar no CondeClub</a>
+      <a href="https://www.tiktok.com/@conde.count" rel="noopener" class="footer__tiktok">TikTok @conde.count</a>
+      <p class="footer__copy">© 2026 conde.count. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+  <div class="sticky-cta">
+    <a href="#plano-anual" class="btn btn--primary">Entrar no clube</a>
+  </div>
+  <script src="../../assets/clube/clube.js" defer></script>
+  <script src="../../assets/clube/planos.js" defer></script>
+  <script>
+  window.CONDECLUB_FUNIL = { url: 'https://jfljglekznchlcdtgyne.supabase.co', anon: 'sb_publishable_Es6m1MUELCRZiM9HJu-p9g_Na9YMiB2' };
+  (function () {
+    var cfg = window.CONDECLUB_FUNIL; if (!cfg || !cfg.url) return;
+    var id = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random()).replace(/-/g, '');
+    document.querySelectorAll('[data-checkout]').forEach(function (el) {
+      el.addEventListener('click', function () {
+        fetch(cfg.url + '/rest/v1/rpc/track_event', { method: 'POST', keepalive: true,
+          headers: { 'content-type': 'application/json', apikey: cfg.anon, authorization: 'Bearer ' + cfg.anon },
+          body: JSON.stringify({ p_name: 'clicou_assinar', p_session_id: id, p_source: 'site', p_props: { onde: el.getAttribute('data-onde') } }) }).catch(function () {});
+      });
+    });
+  })();
+</script>
+</body>
+</html>

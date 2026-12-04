@@ -1,6 +1,61 @@
 {
  "projetos": [
   {
+   "slug": "comecome",
+   "titulo": "Jogo do come-come",
+   "emoji": "👻",
+   "linguagem": "JavaScript",
+   "linhas": 89,
+   "publicado": "03/12",
+   "curto": "O come-come que foge dos fantasmas no labirinto, no estilo Pac-Man, em 89 linhas de JavaScript.",
+   "altura": 500,
+   "passos": 8,
+   "tipo": "Jogo",
+   "cor": "#f7df1e",
+   "icone": "javascript",
+   "trilha": {
+    "nome": "JavaScript",
+    "img": "assets/learn/javascript.webp",
+    "neon": "js"
+   },
+   "arquivos": [
+    {
+     "nome": "index.html",
+     "de": "pagina.html",
+     "lang": "html"
+    },
+    {
+     "nome": "comecome.js",
+     "de": "comecome.js",
+     "lang": "js"
+    }
+   ],
+   "como": "Cria uma pasta, salva os dois arquivos com esses nomes e abre o <b>index.html</b> no navegador.",
+   "completa": [
+    "Placar e recorde salvo",
+    "Bolinha grande que deixa os fantasmas azuis",
+    "Vidas",
+    "Túnel nas laterais",
+    "Som ao comer"
+   ],
+   "exercicio": {
+    "passo": 5,
+    "titulo": "O fantasma que persegue",
+    "texto": "O coração do jogo. O fantasma olha as casas vizinhas livres e vai pra que fica mais perto do alvo (medido com Math.hypot). Ele nunca dá ré. O vermelho mira em você; o rosa mira 4 casas na sua frente, pra te cercar.",
+    "lang": "js",
+    "arquivo": "comecome.js",
+    "codigo": "function andaFantasma(f) {\n  const alvoX = pac.x + pac.dx * f.frente, alvoY = pac.y + pac.dy * f.frente\n  let perto = Infinity, vx = 0, vy = 0\n  for (const [dx, dy] of Object.values(TECLAS)) {\n    if (!livre(f.x + dx, f.y + dy)) continue\n    if (dx === -f.dx && dy === -f.dy) continue\n    const d = Math.hypot(f.x + dx - alvoX, f.y + dy - alvoY)\n    if (d < perto) { perto = d; vx = dx; vy = dy }\n  }\n  f.dx = vx; f.dy = vy; f.x += vx; f.y += vy\n}",
+    "enunciado": "O que faz o fantasma rosa te cercar em vez de vir atrás de você?",
+    "opcoes": [
+     "A cor dele",
+     "O frente: 4, que move o alvo 4 casas na direção em que você anda",
+     "O Math.hypot"
+    ],
+    "certa": 1,
+    "explica": "O alvo é a sua posição mais a sua direção vezes frente. No vermelho frente é 0, então o alvo é você."
+   }
+  },
+  {
    "slug": "chat-ia",
    "titulo": "Chat de IA no seu PC",
    "emoji": "💬",

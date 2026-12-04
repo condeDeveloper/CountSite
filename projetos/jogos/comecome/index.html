@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+<title>Come-come</title>
+<style>
+  /* Moldura do come-come. O comecome.js é o mesmo do vídeo, sem mudar uma linha: aqui só entram a roupa, os botões de toque e o piloto da vitrine. */
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #0d0b14; color: #f8fafc; font-family: 'Poppins', system-ui, sans-serif; -webkit-tap-highlight-color: transparent; }
+  body { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 10px; user-select: none; -webkit-user-select: none; touch-action: manipulation; }
+  .tela-jogo { position: relative; width: min(760px, 100%); line-height: 0; }
+  canvas { display: block; width: 100%; height: auto; border-radius: 10px; background: #000; box-shadow: 0 0 0 1px #2a2438, 0 18px 40px -18px #000, 0 0 28px -8px rgba(42,60,255,.6); touch-action: none; }
+  .comecar { position: absolute; inset: 0; margin: auto; width: 150px; height: 56px; border: 0; border-radius: 16px; background: #7c3aed; color: #fff; font: 700 18px/1 'Poppins', system-ui, sans-serif; cursor: pointer; box-shadow: 0 12px 30px -10px rgb(124 58 237 / .9); }
+  .pad { display: grid; grid-template-columns: repeat(3, 64px); grid-template-rows: repeat(2, 56px); gap: 8px; }
+  .pad button { border: 1px solid #3b3350; background: #1d182a; color: #f8fafc; border-radius: 14px; font: 600 15px/1 system-ui, sans-serif; cursor: pointer; }
+  .pad button.on, .pad button:active { background: #7c3aed; border-color: #8b5cf6; }
+  .pad .cima { grid-column: 2; grid-row: 1; } .pad .esq { grid-column: 1; grid-row: 2; }
+  .pad .baixo { grid-column: 2; grid-row: 2; } .pad .dir { grid-column: 3; grid-row: 2; }
+  @media (hover: hover) and (pointer: fine) { .pad { display: none; } }
+  .barra { color: #a1a1aa; font-size: 13px; text-align: center; line-height: 1.4; }
+  .barra b { color: #ffe600; }
+  body.rodando .comecar, body.demo .comecar, body.demo .barra, body.demo .pad { display: none; }
+  body.demo { padding: 0; background: #000; }
+  body.demo canvas { border-radius: 0; box-shadow: none; }
+  @media (max-height: 520px) { body { gap: 8px; padding: 6px; } .pad { grid-template-columns: repeat(3, 50px); grid-template-rows: repeat(2, 42px); gap: 6px; } .barra { font-size: 11px; } }
+</style>
+</head>
+<body>
+  <div class="tela-jogo">
+    <canvas id="tela"></canvas>
+    <button class="comecar" id="comecar" type="button">▶ Jogar</button>
+  </div>
+  <div class="pad" id="pad" aria-label="Controles">
+    <button class="cima" data-key="ArrowUp" aria-label="Cima">▲</button>
+    <button class="esq" data-key="ArrowLeft" aria-label="Esquerda">◀</button>
+    <button class="baixo" data-key="ArrowDown" aria-label="Baixo">▼</button>
+    <button class="dir" data-key="ArrowRight" aria-label="Direita">▶</button>
+  </div>
+  <div class="barra"><b>Setas</b> do teclado ou deslize o dedo. Coma todas as bolinhas sem ser pego. Acabou? Aperte uma seta pra recomeçar.</div>
+  <script src="../inicio.js"></script>
+  <script src="comecome.js"></script>
+  <script>
+    // Só a moldura: segura o jogo até o "Jogar", dá toque e deslize no celular e, com ?demo=1, um piloto que joga sozinho (vitrine).
+    (function () {
+      const demo = new URLSearchParams(location.search).get('demo') === '1'
+      const comeca = () => { if (window.__comecar) window.__comecar() }
+      const aperta = (key) => document.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true }))
+      desenha()
+      window.addEventListener('keydown', (e) => { if (e.key.startsWith('Arrow')) { e.preventDefault(); if (!demo) comeca() } }, { passive: false })
+      if (demo) { document.body.classList.add('demo'); piloto(); return }
+
+      document.getElementById('comecar').addEventListener('click', comeca)
+      document.querySelectorAll('#pad [data-key]').forEach((b) => {
+        const dispara = (e) => { e.preventDefault(); comeca(); aperta(b.dataset.key); b.classList.add('on'); setTimeout(() => b.classList.remove('on'), 120) }
+        b.addEventListener('touchstart', dispara, { passive: false })
+        b.addEventListener('mousedown', dispara)
+      })
+      let ini = null
+      tela.addEventListener('touchstart', (e) => { const t = e.touches[0]; ini = { x: t.clientX, y: t.clientY } }, { passive: true })
+      tela.addEventListener('touchend', (e) => {
+        if (!ini) return
+        const t = e.changedTouches[0], dx = t.clientX - ini.x, dy = t.clientY - ini.y
+        ini = null
+        if (Math.max(Math.abs(dx), Math.abs(dy)) < 24) return
+        comeca()
+        if (Math.abs(dx) > Math.abs(dy)) aperta(dx > 0 ? 'ArrowRight' : 'ArrowLeft')
+        else aperta(dy > 0 ? 'ArrowDown' : 'ArrowUp')
+      })
+    })()
+
+    // Vitrine: vai pela menor rota até a bolinha mais perto, fugindo das casas perto dos fantasmas.
+    function piloto() {
+      const SETA = { '0,-1': 'ArrowUp', '0,1': 'ArrowDown', '-1,0': 'ArrowLeft', '1,0': 'ArrowRight' }
+      const aperta = (key) => document.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true }))
+      let parado = 0
+      setInterval(() => {
+        if (fim) { if (++parado > 18) { parado = 0; aperta('ArrowLeft') } return }
+        const perigo = (x, y) => fantasmas.some((f) => Math.abs(f.x - x) + Math.abs(f.y - y) <= 2)
+        const rota = (evita) => {
+          const visto = new Map([[pac.x + ',' + pac.y, null]]), fila = [[pac.x, pac.y]]
+          while (fila.length) {
+            const [x, y] = fila.shift()
+            if (bolinhas.has(x + ',' + y) && visto.get(x + ',' + y)) return visto.get(x + ',' + y).d
+            for (const [dx, dy] of Object.values(TECLAS)) {
+              const nx = x + dx, ny = y + dy, k = nx + ',' + ny
+              if (!livre(nx, ny) || visto.has(k) || (evita && perigo(nx, ny))) continue
+              const de = visto.get(x + ',' + y)
+              visto.set(k, { k: x + ',' + y, d: de ? de.d : [dx, dy] })
+              fila.push([nx, ny])
+            }
+          }
+          return null
+        }
+        const d = rota(true) || rota(false)
+        if (d) aperta(SETA[d.join(',')])
+      }, 80)
+    }
+  </script>
+</body>
+</html>
