@@ -65,7 +65,8 @@
   /* ---------- o jogo roda no lugar da capa (sem janela por cima) ---------- */
   document.querySelectorAll('[data-jogo]').forEach(function (b) {
     b.addEventListener('click', function () {
-      var src = BASE + b.getAttribute('data-jogo') + '?auto=1'
+      // data-espera (piloto da cobrinha): o jogo abre parado, esperando o "Começar".
+      var src = BASE + b.getAttribute('data-jogo') + (b.hasAttribute('data-espera') ? '' : '?auto=1')
       var altura = b.getAttribute('data-altura') || (/blocos/.test(src) ? '680' : '560')
       var caixa = document.createElement('div')
       caixa.className = 'jogo-inline'
@@ -80,7 +81,7 @@
   var PEDIDOS = {
     cobrinha: {
       pedido: 'Faz o jogo da cobrinha em JavaScript puro, num canvas de 400 por 400. A cobra cresce quando come e o jogo acaba se bater na parede ou nela mesma.',
-      arquivo: 'cobrinha.js', titulo: 'Jogo da cobrinha',
+      arquivo: 'cobrinha.js', titulo: 'Jogo da cobrinha', rodando: 'Tá aqui, rodando de verdade. Toca em <b>▶ Começar</b>:',
       resposta: 'Pronto, fiz! 🐍 O jogo da cobrinha em <b>36 linhas de JavaScript</b>, sem biblioteca nenhuma. O truque: a cobra é só uma lista. A cada passo entra uma cabeça na frente e sai o rabo; quando ela come, o rabo fica e ela cresce. Aqui está o <b>cobrinha.js</b>:',
       confere: 'Agora o pulo do gato: aperta a seta contrária enquanto ela anda. Ela morre na hora. A IA não te avisou, né? No clube você aprende a achar isso e a pedir a correção certa.',
     },
@@ -151,7 +152,7 @@
       espera(1200).then(function () {
         faz.innerHTML = p.rodando || 'Tá aqui, rodando de verdade. Toca em <b>▶ Jogar</b>:'
         // Primeiro o rodapé (botão do clube e "pedir outro"), depois mede o espaço que sobrou.
-        sug.innerHTML = '<a class="btn btn--primary iachat__cta" href="#plano-anual" data-analytics="ver_planos chat_ia">Quero aprender isso</a><button type="button" class="iachat__denovo">Pedir outro</button>'
+        sug.innerHTML = '<a class="btn btn--primary iachat__cta" href="#plano-mensal" data-analytics="ver_planos chat_ia">Quero aprender isso</a><button type="button" class="iachat__denovo">Pedir outro</button>'
         sug.hidden = false
         sug.querySelector('.iachat__denovo').addEventListener('click', function () { sug.innerHTML = pedidosOriginais })
         // O botão só desce até os planos: o clique em assinar é contado nos botões dos cartões.

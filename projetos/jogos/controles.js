@@ -7,7 +7,13 @@
   const jogo = document.body.dataset.jogo // 'cobrinha' | 'blocos'
 
   const aperta = (key) => document.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true }))
-  const comeca = () => { if (window.__comecar) window.__comecar() }
+  // data-inicio="botao" no <body> (só a cobrinha, piloto de 10/12/2026): a partida só começa no botão
+  // "Começar". Antes disso, seta, toque nos controles e deslize não fazem nada.
+  const soBotao = document.body.dataset.inicio === 'botao' && !demo
+  const rodando = () => document.body.classList.contains('rodando')
+  const travado = () => soBotao && !rodando()
+  const comeca = () => { if (travado()) return; if (window.__comecar) window.__comecar() }
+  if (soBotao) document.addEventListener('keydown', (e) => { if (travado() && e.key.startsWith('Arrow')) e.stopImmediatePropagation() }, true)
 
   // Regra clássica da cobrinha: a seta contrária ao movimento é ignorada (a cobra não dá meia-volta).
   // O código do vídeo não confere isso; a moldura confere, olhando o corpo de verdade (cabeça menos pescoço),
@@ -37,7 +43,7 @@
   const pad = document.getElementById('pad')
   if (pad) {
     pad.querySelectorAll('[data-key]').forEach((b) => {
-      const dispara = (e) => { e.preventDefault(); comeca(); aperta(b.dataset.key); b.classList.add('on'); setTimeout(() => b.classList.remove('on'), 120) }
+      const dispara = (e) => { e.preventDefault(); if (travado()) return; comeca(); aperta(b.dataset.key); b.classList.add('on'); setTimeout(() => b.classList.remove('on'), 120) }
       b.addEventListener('touchstart', dispara, { passive: false })
       b.addEventListener('mousedown', dispara)
     })
@@ -57,7 +63,12 @@
   const fd = document.getElementById('fim-denovo')
   if (fd) fd.addEventListener('click', () => location.replace(location.pathname + '?auto=1'))
   const bj = document.getElementById('comecar')
-  if (bj) bj.addEventListener('click', comeca)
+  if (bj) bj.addEventListener('click', () => { if (window.__comecar) window.__comecar() })
+  // Esperando o "Começar": desenha o tabuleiro parado (cobra e comida) e deixa o botão pronto pro Enter.
+  if (soBotao && !rodando() && params.get('auto') !== '1') {
+    try { desenha() } catch (e) { /* jogo sem desenha() */ }
+    if (bj) try { bj.focus({ preventScroll: true }) } catch (e) {}
+  }
 
   // Deslizar o dedo em cima do jogo também vale como seta.
   const tela = document.getElementById('jogo')
@@ -65,6 +76,7 @@
   tela.addEventListener('touchstart', (e) => { const t = e.touches[0]; ini = { x: t.clientX, y: t.clientY } }, { passive: true })
   tela.addEventListener('touchend', (e) => {
     if (!ini) return
+    if (travado()) { ini = null; return }
     comeca()
     const t = e.changedTouches[0], dx = t.clientX - ini.x, dy = t.clientY - ini.y
     ini = null

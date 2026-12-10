@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CondeClub: aprenda programação e IA praticando</title>
-  <meta name="description" content="Aprenda programação e IA praticando: 7 trilhas no estilo Duolingo (IA e 6 de programação), um projeto novo toda semana e uma trilha completa de Claude e ChatGPT. R$ 19,90 por mês." />
+  <meta name="description" content="Aprenda programação e IA praticando: 7 trilhas no estilo Duolingo, incluindo Lógica e IA, exercícios com correção na hora e um projeto novo toda semana. R$ 19,90 por mês." />
   <link rel="canonical" href="https://condecount.pages.dev/" />
 
   <meta property="og:type" content="website" />
@@ -21,12 +21,11 @@
 
   <link rel="icon" type="image/png" href="assets/logo.png" />
   <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="projetos/projetos.css" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
-
-  <link rel="preload" as="image" href="assets/learn/screen-dashboard.webp" fetchpriority="high" />
 
   <script type="application/ld+json">
   {
@@ -108,7 +107,7 @@
       </nav>
       <div class="header__actions">
         <a href="https://condeclub.pages.dev/" class="header__login" data-analytics="member_login_click">Já sou membro</a>
-        <a href="#plano-anual" class="btn btn--primary btn--sm" data-analytics="ver_planos">Ver planos</a>
+        <a href="#plano-mensal" class="btn btn--primary btn--sm" data-analytics="ver_planos">Ver planos</a>
       </div>
     </div>
   </header>
@@ -116,33 +115,52 @@
   <main>
 
   <!-- ===================== HERO ===================== -->
-  <section class="hero" id="topo">
+  <section class="hero hero--demo" id="topo">
     <div class="container hero__inner">
       <div class="hero__content">
         <span class="badge badge--purple">CondeClub Learn</span>
-        <h1 class="hero__title">Aprenda <span class="accent">programação e IA</span> praticando, um passo de cada vez.</h1>
-        <p class="hero__subtitle">Trilhas no estilo Duolingo de IA e de 6 linguagens, e um projeto novo toda semana. Serve pra quem quer programar e pra quem só quer usar o Claude e o ChatGPT direito.</p>
+        <h1 class="hero__title">Aprenda programação <span class="accent">do zero</span>, com exercícios curtos e projetos que você monta de verdade.</h1>
+        <p class="hero__subtitle">O CondeClub é um clube de estudo que abre no celular ou no computador. Cada lição funciona assim:</p>
+        <ol class="metodo" aria-label="Como é uma lição">
+          <li><b>1</b>Lê uma explicação curta</li>
+          <li><b>2</b>Responde</li>
+          <li><b>3</b>Vê a correção na hora</li>
+        </ol>
         <div class="hero__actions">
-          <a href="#plano-anual" class="btn btn--primary btn--lg" data-analytics="hero_cta_click ver_planos">
-            Quero começar agora
-          </a>
+          <a href="#exercicio" class="btn btn--primary btn--lg" data-testar data-analytics="hero_testar_exercicio">Testar um exercício</a>
+          <a href="#plano-mensal" class="hero__planos" data-analytics="hero_cta_click ver_planos">Ver planos, a partir de R$ 19,90/mês</a>
         </div>
-        <p class="hero__caminhos"><span>Por onde começar:</span> <a href="#trilhas">💻 Quero programar</a> <a href="#ia">🤖 Só quero usar IA</a></p>
-        <p class="hero__microcopy">Menos de R$ 0,70 por dia &bull; <a href="#plano-anual">ou 12x de R$ 10,34 no plano anual (R$ 100 à vista)</a> &bull; 7 dias de garantia &bull; Cancele quando quiser</p>
+        <p class="hero__microcopy">O teste é aqui na página, sem cadastro &bull; Também tem <a href="#ia">trilha de IA</a>, com Claude e ChatGPT</p>
       </div>
-      <div class="hero__chat">
-        <span class="hero__chat-selo">✨ Experimente: peça um projeto pra IA</span>
-        <div class="iachat" data-iachat>
-          <div class="iachat__topo"><span class="iachat__ias"><img src="assets/learn/claude.webp" alt="Claude" width="26" height="26" /><img src="assets/learn/chatgpt.webp" alt="ChatGPT" width="26" height="26" /></span><span class="iachat__nome">Assistente de código<small><span class="iachat__bola"></span>demonstração</small></span></div>
-          <div class="iachat__msgs" data-msgs>
-            <div class="iachat__msg iachat__msg--ia">Oi! Eu faço o projeto, e no clube você aprende a entender e conferir cada linha. O que vamos criar?</div>
-          </div>
-          <div class="iachat__sugestoes" data-sugestoes>
-            <button type="button" data-pedido="cobrinha">🐍 Faz o jogo da cobrinha</button>
-            <button type="button" data-pedido="pomodoro">🍅 Faz um timer Pomodoro em Java</button>
+
+      <div class="pj-ex demo" id="exercicio" data-exercicio data-certa="0" tabindex="-1">
+        <span class="badge badge--purple">Um exercício de verdade do clube</span>
+        <p class="demo__etapa"><b>1</b>Leia</p>
+        <h2 class="pj-h2">🐍 Como a cobrinha anda</h2>
+        <p class="pj-ex__texto">A cobra nunca se mexe de verdade. A cada passo entra uma cabeça nova na frente e sai o rabo de trás. Pra quem olha, parece que ela andou.</p>
+        <div class="codigo codigo--js">
+          <div class="codigo__topo"><img src="assets/learn/javascript.webp" alt="" />cobrinha.js</div>
+          <pre><code data-lang="js">cobra.unshift(c)  // entra a cabeça
+cobra.pop()       // sai o rabo
+desenha()</code></pre>
+        </div>
+        <p class="demo__etapa"><b>2</b>Responda</p>
+        <p class="pj-ex__pergunta">O que o pop faz com a lista da cobra?</p>
+        <div class="pj-ex__ops">
+          <button type="button" class="pj-ex__op" data-op="0">Tira o último item (o rabo)</button>
+          <button type="button" class="pj-ex__op" data-op="1">Tira o primeiro item (a cabeça)</button>
+          <button type="button" class="pj-ex__op" data-op="2">Apaga a lista inteira</button>
+        </div>
+        <div class="pj-ex__fim" data-ex-fim hidden aria-live="polite">
+          <p class="demo__etapa"><b>3</b>Correção na hora</p>
+          <p class="pj-ex__veredito" data-ex-veredito></p>
+          <p class="pj-ex__explica">pop tira o último item. Cabeça entra na frente, rabo sai atrás: a cobra anda.</p>
+          <p class="pj-ex__clube">No clube é sempre assim: explicação curta, pergunta e correção. Esse é um dos 9 passos do jogo da cobrinha.</p>
+          <div class="demo__acoes">
+            <a href="#plano-mensal" class="demo__link" data-analytics="ver_planos demo_exercicio">Ver a trilha e os planos →</a>
+            <a href="projetos/cobrinha/" class="demo__link demo__link--2">Jogar a cobrinha e ver o código →</a>
           </div>
         </div>
-        <img class="mascote mascote--chat" src="assets/mascote/apontando.webp" alt="" aria-hidden="true" width="273" height="440" />
       </div>
     </div>
   </section>
@@ -182,6 +200,46 @@
     </svg>
   </div>
 
+  <!-- ===================== O CAMINHO: LIÇÃO, EXERCÍCIO, PROJETO ===================== -->
+  <section class="section section--practice" id="como-funciona">
+    <div class="container">
+      <h2 class="section__title">Da primeira lição ao <span class="accent-purple">primeiro projeto rodando</span></h2>
+      <p class="section__subtitle">Estas são telas de verdade do clube. O caminho é sempre este.</p>
+
+      <div class="practice__grid caminho">
+        <figure class="screen-frame">
+          <picture>
+            <source media="(max-width: 639px)" srcset="assets/learn/screen-lesson-mobile.webp" />
+            <img src="assets/learn/screen-lesson.webp" alt="Lição curta explicando o que é um algoritmo, com exemplo em pseudocódigo" width="1440" height="900" loading="lazy" />
+          </picture>
+          <figcaption><span class="caminho__n">1</span><strong>Primeira lição</strong> Uma explicação curta, com exemplo.</figcaption>
+        </figure>
+        <figure class="screen-frame">
+          <picture>
+            <source media="(max-width: 639px)" srcset="assets/learn/screen-feedback-mobile.webp" />
+            <img src="assets/learn/screen-feedback.webp" alt="Exercício respondido, com a resposta certa marcada e a explicação do erro" width="1440" height="900" loading="lazy" />
+          </picture>
+          <figcaption><span class="caminho__n">2</span><strong>Exercício com correção</strong> Você responde e a correção vem na hora.</figcaption>
+        </figure>
+        <figure class="screen-frame">
+          <a href="projetos/cobrinha/" class="caminho__jogo" aria-label="Jogar o jogo da cobrinha e ver o código">
+            <img src="assets/clube/capa2-cobrinha.webp" alt="Jogo da cobrinha rodando" width="720" height="480" loading="lazy" />
+            <span class="proj__play">▶ Jogar</span>
+          </a>
+          <figcaption><span class="caminho__n">3</span><strong>Primeiro projeto rodando</strong> Você monta um bloco por vez, até o jogo funcionar.</figcaption>
+        </figure>
+      </div>
+
+      <p class="caminho__fim"><a href="#exercicio" data-testar>Testar um exercício</a> <a href="#plano-mensal" data-analytics="ver_planos">Ver planos, a partir de R$ 19,90/mês</a></p>
+    </div>
+  </section>
+
+  <div class="section-arrow">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <polyline points="6 9 12 15 18 9"/>
+    </svg>
+  </div>
+
 
   <!-- ===================== VÍDEO ===================== -->
   <section class="section section--video" id="video">
@@ -198,7 +256,7 @@
       </div>
 
       <div class="video__cta" id="video-cta">
-        <a href="#plano-anual" class="btn btn--primary btn--lg" data-analytics="ver_planos">Quero entrar no CondeClub</a>
+        <a href="#plano-mensal" class="btn btn--primary btn--lg" data-analytics="ver_planos">Quero entrar no CondeClub</a>
       </div>
     </div>
   </section>
@@ -213,7 +271,7 @@
   <!-- ===================== TRILHAS / LINGUAGENS ===================== -->
   <section class="section section--tracks" id="trilhas">
     <div class="container">
-      <h2 class="section__title">Escolha sua <span class="accent-purple">trilha</span></h2>
+      <h2 class="section__title">7 trilhas, incluindo <span class="accent-purple">Lógica e IA</span></h2>
       <p class="section__subtitle">Comece pelo que faz mais sentido para você. Não precisa seguir ordem.</p>
 
       <div class="tracks__grid">
@@ -406,8 +464,24 @@
           <div><span>📄</span><b>Produzir</b><p>PDF, planilha, slides, site, alarme e tarefas que rodam sozinhas.</p></div>
           <div><span>🤖</span><b>Ir fundo</b><p>Chat x agente, a matemática sem medo e a sua primeira chamada de API.</p></div>
         </div>
-        <a href="#topo" class="ia-card__teste">✨ Experimente o assistente lá em cima</a>
+        <a href="#assistente" class="ia-card__teste">✨ Experimente o assistente aqui embaixo</a>
       </div>
+
+      <div class="hero__chat hero__chat--baixo" id="assistente">
+        <span class="hero__chat-selo">✨ Experimente: peça um projeto pra IA</span>
+        <div class="iachat" data-iachat>
+          <div class="iachat__topo"><span class="iachat__ias"><img src="assets/learn/claude.webp" alt="Claude" width="26" height="26" /><img src="assets/learn/chatgpt.webp" alt="ChatGPT" width="26" height="26" /></span><span class="iachat__nome">Assistente de código<small><span class="iachat__bola"></span>demonstração</small></span></div>
+          <div class="iachat__msgs" data-msgs>
+            <div class="iachat__msg iachat__msg--ia">Oi! Eu faço o projeto, e no clube você aprende a entender e conferir cada linha. O que vamos criar?</div>
+          </div>
+          <div class="iachat__sugestoes" data-sugestoes>
+            <button type="button" data-pedido="cobrinha">🐍 Faz o jogo da cobrinha</button>
+            <button type="button" data-pedido="pomodoro">🍅 Faz um timer Pomodoro em Java</button>
+          </div>
+        </div>
+        <img class="mascote mascote--chat" src="assets/mascote/apontando.webp" alt="" aria-hidden="true" width="273" height="440" />
+      </div>
+
     </div>
   </section>
 
@@ -417,86 +491,15 @@
     </svg>
   </div>
 
-
-  <!-- ===================== COMO FUNCIONA ===================== -->
-  <section class="section section--how" id="como-funciona">
-    <div class="container">
-      <h2 class="section__title">Como <span class="accent-purple">funciona</span></h2>
-      <div class="how__grid">
-        <div class="how__step how__step--purple">
-          <span class="how__number">1</span>
-          <h3>Escolha</h3>
-          <p>Escolha sua trilha.</p>
-        </div>
-        <div class="how__step how__step--purple">
-          <span class="how__number">2</span>
-          <h3>Aprenda</h3>
-          <p>Estude uma explicação curta e direta.</p>
-        </div>
-        <div class="how__step how__step--purple">
-          <span class="how__number">3</span>
-          <h3>Pratique</h3>
-          <p>Responda <strong>exercícios</strong> ou faça <strong>projetos</strong>.</p>
-        </div>
-        <div class="how__step how__step--purple">
-          <span class="how__number">4</span>
-          <h3>Evolua</h3>
-          <p>Ganhe XP, acompanhe seu progresso e desbloqueie o próximo passo.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  
-
-  <div class="section-arrow">
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <polyline points="6 9 12 15 18 9"/>
-    </svg>
-  </div>
-
-
-  <!-- ===================== APRENDA + PRATIQUE ===================== -->
-  <section class="section section--practice">
-    <div class="container">
-      <h2 class="section__title">Não é só conteúdo para ler. <span class="accent-purple">Você pratica.</span></h2>
-
-      <div class="practice__grid">
-        <figure class="screen-frame">
-          <picture>
-            <source media="(max-width: 639px)" srcset="assets/learn/screen-lesson-mobile.webp" />
-            <img src="assets/learn/screen-lesson.webp" alt="Lição curta explicando o que é um algoritmo, com exemplo em pseudocódigo" width="1440" height="900" loading="lazy" />
-          </picture>
-          <figcaption><strong>Aprenda:</strong> explicações curtas e diretas</figcaption>
-        </figure>
-        <figure class="screen-frame">
-          <picture>
-            <source media="(max-width: 639px)" srcset="assets/learn/screen-question-mobile.webp" />
-            <img src="assets/learn/screen-question.webp" alt="Exercício de múltipla escolha logo após a lição" width="1440" height="900" loading="lazy" />
-          </picture>
-          <figcaption><strong>Responda:</strong> exercícios na hora</figcaption>
-        </figure>
-        <figure class="screen-frame">
-          <picture>
-            <source media="(max-width: 639px)" srcset="assets/learn/screen-feedback-mobile.webp" />
-            <img src="assets/learn/screen-feedback.webp" alt="Feedback imediato mostrando a resposta certa e uma explicação" width="1440" height="900" loading="lazy" />
-          </picture>
-          <figcaption><strong>Evolua:</strong> feedback e progresso imediatos</figcaption>
-        </figure>
-      </div>
-    </div>
-  </section>
-
-  
 
   <!-- ===================== FAIXA DE CONVERSÃO (MEIO DA PÁGINA) ===================== -->
   <section class="section section--midcta">
     <div class="container midcta__inner">
       <div class="midcta__text">
         <strong>CondeClub Learn + Biblioteca Dev</strong>
-        <span>R$ 19,90/mês ou anual em 12x de R$ 10,34 (R$ 100 à vista) · 7 dias de garantia</span>
+        <span>R$ 19,90 por mês, ou R$ 100 à vista no plano anual · 7 dias de garantia</span>
       </div>
-      <a href="#plano-anual" class="btn btn--primary" data-analytics="ver_planos">Quero começar</a>
+      <a href="#plano-mensal" class="btn btn--primary" data-analytics="ver_planos">Quero começar</a>
     </div>
   </section>
 
@@ -504,9 +507,9 @@
   <!-- ===================== BIBLIOTECA DEV (BENEFÍCIO) ===================== -->
   <section class="section section--inside" id="biblioteca">
     <div class="container">
-      <span class="badge badge--primary" style="display:block; width:fit-content; margin:0 auto 12px;">Incluso na assinatura</span>
+      <span class="badge badge--primary" style="display:block; width:fit-content; margin:0 auto 12px;">Incluso nos dois planos</span>
       <h2 class="section__title">E sua assinatura ainda inclui a <span class="accent">Biblioteca Dev</span></h2>
-      <p class="section__subtitle">Além do CondeClub Learn, você também recebe acesso aos materiais da Biblioteca Dev para consultar, revisar e se aprofundar sempre que precisar: o Manual Definitivo do Dev, guias visuais, projetos práticos e materiais de carreira.</p>
+      <p class="section__subtitle">Não é outro produto nem custa a mais: vem junto com as trilhas. São materiais pra consultar, revisar e se aprofundar quando precisar: o Manual Definitivo do Dev, guias visuais, projetos práticos e materiais de carreira.</p>
 
       <div class="inside__grid">
         <figure class="inside__card inside__card--wide">
@@ -565,8 +568,8 @@
         <div class="numbers__tile"><strong>48</strong><span>lições de IA: Claude e ChatGPT</span></div>
       </div>
 
-      <h3 class="testimonials__subtitle">O que a comunidade diz sobre os conteúdos do Conde</h3>
-      <p class="testimonials__note">Comentários reais de quem acompanha os vídeos de programação do conde.count no TikTok.</p>
+      <h3 class="testimonials__subtitle">Comentários de seguidores sobre os vídeos do canal</h3>
+      <p class="testimonials__note">São comentários de quem acompanha o conde.count no TikTok, sobre o conteúdo do canal. Não são depoimentos de assinantes do clube.</p>
 
       <div class="testimonials__grid testimonials__grid--compact">
         <div class="testimonial__card">
@@ -637,33 +640,37 @@
   <section class="section section--pricing" id="planos">
     <div class="container">
       <h2 class="section__title">Escolha seu <span class="accent">plano</span></h2>
-      <p class="section__subtitle">Os dois planos têm tudo: as 7 trilhas, os projetos, a Biblioteca Dev e o Manual. Muda só o jeito de pagar.</p>
+      <p class="section__subtitle">Os dois planos liberam o mesmo conteúdo: as 7 trilhas, os projetos, a Biblioteca Dev e o Manual. Muda só o jeito de pagar.</p>
 
-      <div class="pricing__grid pricing__grid--duo">
-        <div class="pricing__card pricing__card--main pricing__card--anual" id="plano-anual">
+      <div class="pricing__grid pricing__grid--duo pricing__grid--mensal1">
+        <div class="pricing__card pricing__card--main pricing__card--mensal" id="plano-mensal">
           <img class="mascote mascote--preco" src="assets/mascote/joinha.webp" alt="" aria-hidden="true" width="193" height="440" loading="lazy" />
-          <span class="pricing__seal">Mais vantajoso · economize até 58%</span>
-          <h3>Anual</h3>
-          <p class="pricing__was">De <s>R$ 19,90</s> por</p>
-          <p class="pricing__price"><small class="pricing__vezes">12x</small> R$ 10,34<span>/mês*</span></p>
-          <p class="pricing__price-note">ou <b>R$ 100 à vista por ano</b></p>
-          <p class="pricing__asterisco">*Parcelado no cartão: 12x de R$ 10,34, total de R$ 124,08, com juros da Kiwify de 3,49% ao mês (50,9% ao ano). À vista: R$ 100. A cobrança é uma vez por ano.</p>
-          <a href="https://pay.kiwify.com.br/AaVx51e" class="btn btn--primary btn--lg" data-checkout="condeclub-anual" data-analytics="checkout_click plano_anual">Quero o plano anual</a>
-        </div>
-
-        <div class="pricing__card pricing__card--mensal">
+          <span class="pricing__seal">Mês a mês</span>
           <h3>Mensal</h3>
           <p class="pricing__price">R$ 19,90<span>/mês</span></p>
           <p class="pricing__price-note">Menos de R$ 0,70 por dia. Cancele quando quiser.</p>
-          <a href="https://pay.kiwify.com.br/zeHjPOA" class="btn btn--outline btn--lg" data-checkout="condeclub" data-analytics="checkout_click plano_mensal">Assinar o mensal</a>
+          <ul class="pricing__mini">
+            <li>Cobrança uma vez por mês</li>
+            <li>Cancelou, o acesso vai até o fim do mês pago</li>
+          </ul>
+          <a href="https://pay.kiwify.com.br/zeHjPOA" class="btn btn--primary btn--lg" data-checkout="condeclub" data-analytics="checkout_click plano_mensal">Assinar o mensal</a>
+        </div>
+
+        <div class="pricing__card pricing__card--anual" id="plano-anual" data-folga="110">
+          <h3>Anual</h3>
+          <p class="pricing__price">R$ 100<span>à vista, por ano</span></p>
+          <p class="pricing__price-note">ou <b>12x de R$ 10,34</b> no cartão, total de R$ 124,08</p>
+          <p class="pricing__asterisco">À vista, sai 58% mais barato que 12 mensalidades (R$ 238,80). No parcelado entram os juros da Kiwify, de 3,49% ao mês (50,9% ao ano). A cobrança é uma vez por ano, e cancelar a renovação não cancela as parcelas que faltam.</p>
+          <a href="https://pay.kiwify.com.br/AaVx51e" class="btn btn--outline btn--lg" data-checkout="condeclub-anual" data-analytics="checkout_click plano_anual">Quero o plano anual</a>
         </div>
       </div>
+      <p class="pricing__perto"><span>✓ 7 dias de garantia nos dois planos</span><span>✓ O mesmo conteúdo nos dois</span><span>✓ Pagamento seguro pela Kiwify</span></p>
 
       <div class="pricing__tudo">
         <p class="pricing__tudo-titulo">Nos dois planos você tem:</p>
         <ul class="pricing__benefits">
           <li>CondeClub Learn</li>
-          <li>7 trilhas: IA e 6 de programação</li>
+          <li>7 trilhas, incluindo Lógica e IA</li>
           <li>Um projeto novo toda semana</li>
           <li>Trilha de IA: do zero a agentes</li>
           <li>Lições e exercícios</li>
@@ -673,9 +680,7 @@
           <li>Novos conteúdos regularmente</li>
         </ul>
         <p class="pricing__semana">🗓️ <b>Sua primeira semana:</b> no 1º dia, a primeira lição. No 3º, seu primeiro projeto rodando. No 7º, sua primeira conquista.</p>
-        <p class="pricing__guarantee">7 dias de garantia</p>
         <p class="pricing__fineprint">Não gostou? Peça o reembolso em até 7 dias e devolvemos o valor.</p>
-        <p class="pricing__fineprint">Pagamento seguro pela Kiwify.</p>
         <p class="pricing__fineprint">Pagou, entrou: é só usar o mesmo e-mail da compra. Você recebe um código de 6 dígitos na hora, sem senha.</p>
       </div>
     </div>
@@ -846,7 +851,7 @@
       <p class="section__subtitle">Pare de tentar descobrir sozinho o que estudar depois.</p>
 
       <div class="cta-final__actions">
-        <a href="#plano-anual" class="btn btn--primary btn--lg" data-analytics="ver_planos">Entrar para o CondeClub</a>
+        <a href="#plano-mensal" class="btn btn--primary btn--lg" data-analytics="ver_planos">Entrar para o CondeClub</a>
       </div>
     </div>
   </section>
@@ -866,8 +871,8 @@
   </footer>
 
   <!-- ===================== BARRA FIXA MOBILE ===================== -->
-  <div class="sticky-cta">
-    <a href="#plano-anual" class="btn btn--primary" data-analytics="ver_planos">Entrar no clube</a>
+  <div class="sticky-cta sticky-cta--planos">
+    <a href="#plano-mensal" class="btn btn--primary" data-analytics="ver_planos">Ver planos · Mensal R$ 19,90</a>
   </div>
 
   <!-- GA4 e Pixel do TikTok ficam desligados (IDs vazios) até haver anúncio pago. -->

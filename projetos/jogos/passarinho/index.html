@@ -22,7 +22,7 @@
 <body>
   <div class="tela-jogo">
     <canvas id="tela" width="600" height="324"></canvas>
-    <button class="comecar" id="comecar" type="button">▶ Jogar</button>
+    <button class="comecar" id="comecar" type="button">▶ Começar</button>
   </div>
   <div class="barra"><b>Espaço</b> ou toque na tela pra bater asa. Bateu? Toque de novo pra recomeçar.</div>
   <script src="../inicio.js"></script>
@@ -32,9 +32,15 @@
     (function () {
       const demo = new URLSearchParams(location.search).get('demo') === '1'
       const comeca = () => { if (window.__comecar) window.__comecar() }
+      // A partida só começa no botão "Começar": antes dele, espaço e toque na tela não fazem nada.
+      const travado = (e) => !demo && !document.body.classList.contains('rodando') && e.target.id !== 'comecar'
+      window.addEventListener('keydown', (e) => { if (e.code === 'Space' && travado(e)) { e.preventDefault(); e.stopImmediatePropagation() } }, true)
+      window.addEventListener('pointerdown', (e) => { if (travado(e)) e.stopImmediatePropagation() }, true)
+      if (!demo) { try { desenha() } catch (e) {} }
       window.addEventListener('keydown', (e) => { if (e.code === 'Space') { e.preventDefault(); comeca() } }, { passive: false })
       if (!demo) {
-        document.getElementById('comecar').addEventListener('click', comeca)
+        // O botão começa a partida já com uma batida de asa, como era no primeiro toque na tela.
+        document.getElementById('comecar').addEventListener('click', () => { comeca(); bateAsa() })
         document.getElementById('tela').addEventListener('pointerdown', comeca)
         return
       }

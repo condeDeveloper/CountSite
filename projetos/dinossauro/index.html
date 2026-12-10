@@ -25,7 +25,7 @@
       </nav>
       <div class="header__actions">
         <a href="https://condeclub.pages.dev/" class="header__login">Já sou membro</a>
-        <a href="#plano-anual" class="btn btn--primary btn--sm">Ver planos</a>
+        <a href="#plano-mensal" class="btn btn--primary btn--sm">Ver planos</a>
       </div>
     </div>
   </header>
@@ -71,8 +71,6 @@
           <div class="pj-ex__fim" data-ex-fim hidden>
             <p class="pj-ex__veredito" data-ex-veredito></p>
             <p class="pj-ex__explica">O pulo só vale quando y == CHAO. No ar, nenhuma das duas condições é verdadeira.</p>
-            <p class="pj-ex__clube">Esse é 1 dos 8 passos desse jogo no CondeClub. Cada um com explicação, um bloco de código e um exercício assim.</p>
-            <a href="#plano-anual" class="btn btn--primary">Quero fazer os 8 passos</a>
           </div>
         </div>
         <script>
@@ -92,10 +90,34 @@
                 if (!acertou) b.classList.add('is-errada');
                 cx.querySelector('[data-ex-veredito]').textContent = acertou ? '✅ Acertou!' : '❌ Quase. A certa é a verde.';
                 cx.querySelector('[data-ex-fim]').hidden = false;
+                var tit = document.querySelector('[data-ponte-titulo]');
+                if (tit) tit.textContent = tit.getAttribute(acertou ? 'data-acertou' : 'data-errou');
               });
             });
           })();
         </script>
+
+        <div class="pj-ponte">
+          <h2 class="pj-h2" data-ponte-titulo aria-live="polite" data-acertou="Você entendeu por que o dinossauro só pula do chão. Quer montar o jogo inteiro em 8 passos?" data-errou="Agora você já sabe por que o dinossauro só pula do chão. Quer montar o jogo inteiro em 8 passos?">Quer montar o jogo inteiro em 8 passos?</h2>
+          <div class="pj-ponte__lados">
+            <div class="pj-ponte__lado">
+              <b>Grátis, aqui nesta página</b>
+              <ul>
+                <li>Jogar à vontade</li>
+                <li>Copiar o código pronto</li>
+              </ul>
+            </div>
+            <div class="pj-ponte__lado pj-ponte__lado--clube">
+              <b>No CondeClub</b>
+              <ul>
+                <li>Montar o jogo em 8 passos, um bloco por vez, com exercício e correção</li>
+                <li>Fazer a versão completa: recorde salvo, pássaros voando além dos cactos, agachar com a seta pra baixo, dia virando noite, som no pulo e na batida</li>
+              </ul>
+            </div>
+          </div>
+          <a href="#plano-mensal" class="btn btn--primary">Ver os planos</a>
+          <p class="pj-ponte__nota">A partir de R$ 19,90 por mês. O código grátis está logo abaixo.</p>
+        </div>
 
         <div class="pj-codigo">
           <h2 class="pj-h2">💻 O código</h2>
@@ -185,41 +207,33 @@ if __name__ == '__main__':
 
     <section class="section">
       <div class="container">
-        <div class="pricing__card pricing__card--main pj-oferta">
-          <img class="pj-oferta__lang" src="../../assets/learn/python.webp" alt="Python" width="120" height="120" />
-          <span class="badge badge--purple">Copiar é grátis. Saber fazer é do clube.</span>
-          <h2 class="section__title">Esse jogo é <span class="accent">Python</span>. Aprende do zero no CondeClub.</h2>
-          <p class="section__subtitle">Começa pela trilha de Python no estilo Duolingo e depois faz esse projeto passo a passo, na mão ou com IA.</p>
-          <ul class="pricing__benefits pj-lista">
-            <li>🧩 Trilha de Python do zero, com exercício e correção na hora</li>
-            <li>✍️ Esse jogo do dinossauro em 8 passos, um bloco por vez</li>
-            <li>🤖 A versão com IA: o pedido certo pro Claude ou pro ChatGPT e o que conferir</li>
-            <li>🏆 A versão completa: recorde salvo, pássaros voando além dos cactos, agachar com a seta pra baixo, dia virando noite, som no pulo e na batida</li>
-            <li>🚀 Um projeto novo toda semana e mais 6 trilhas: IA, Lógica, SQL, JavaScript, Java e C#</li>
-          </ul>
-        </div>
+        <p class="pj-transicao">No CondeClub, você aprende Python do zero, vê como fazer o projeto com IA e recebe um projeto novo por semana, além de ter acesso a outras seis trilhas.</p>
 
         <div id="planos">
         <h2 class="pj-h2 pj-planos__titulo">Escolha seu plano do CondeClub</h2>
         <p class="pj-planos__sub">O CondeClub Learn é o clube de programação e IA do conde.count. Os dois planos liberam tudo. Muda só o jeito de pagar.</p>
-        <div class="pricing__grid pricing__grid--duo pj-planos">
-          <div class="pricing__card pricing__card--main pricing__card--anual" id="plano-anual" data-folga="150">
-            <span class="pricing__seal">Mais vantajoso · economize até 58%</span>
-            <h3>Anual</h3>
-            <p class="pricing__was">De <s>R$ 19,90</s> por</p>
-            <p class="pricing__price"><small class="pricing__vezes">12x</small> R$ 10,34<span>/mês*</span></p>
-            <p class="pricing__price-note">ou <b>R$ 100 à vista por ano</b></p>
-            <p class="pricing__asterisco">*Parcelado no cartão: 12x de R$ 10,34, total de R$ 124,08, com juros da Kiwify de 3,49% ao mês (50,9% ao ano). À vista: R$ 100. A cobrança é uma vez por ano.</p>
-            <a href="https://pay.kiwify.com.br/AaVx51e" class="btn btn--primary btn--lg" data-checkout="condeclub-anual" data-onde="projeto-dinossauro-anual">Quero o plano anual</a>
-          </div>
-          <div class="pricing__card pricing__card--mensal">
+        <div class="pricing__grid pricing__grid--duo pricing__grid--mensal1 pj-planos">
+          <div class="pricing__card pricing__card--main pricing__card--mensal" id="plano-mensal" data-folga="150">
+            <span class="pricing__seal">Mês a mês</span>
             <h3>Mensal</h3>
             <p class="pricing__price">R$ 19,90<span>/mês</span></p>
             <p class="pricing__price-note">Menos de R$ 0,70 por dia. Cancele quando quiser.</p>
-            <a href="https://pay.kiwify.com.br/zeHjPOA" class="btn btn--outline btn--lg" data-checkout="condeclub" data-onde="projeto-dinossauro-mensal">Assinar o mensal</a>
+            <ul class="pricing__mini">
+              <li>Cobrança uma vez por mês</li>
+              <li>Cancelou, o acesso vai até o fim do mês pago</li>
+            </ul>
+            <a href="https://pay.kiwify.com.br/zeHjPOA" class="btn btn--primary btn--lg" data-checkout="condeclub" data-onde="projeto-dinossauro-mensal">Assinar o mensal</a>
+          </div>
+          <div class="pricing__card pricing__card--anual" id="plano-anual" data-folga="110">
+            <h3>Anual</h3>
+            <p class="pricing__price">R$ 100<span>à vista, por ano</span></p>
+            <p class="pricing__price-note">ou <b>12x de R$ 10,34</b> no cartão, total de R$ 124,08</p>
+            <p class="pricing__asterisco">À vista, sai 58% mais barato que 12 mensalidades (R$ 238,80). No parcelado entram os juros da Kiwify, de 3,49% ao mês (50,9% ao ano). A cobrança é uma vez por ano, e cancelar a renovação não cancela as parcelas que faltam.</p>
+            <a href="https://pay.kiwify.com.br/AaVx51e" class="btn btn--outline btn--lg" data-checkout="condeclub-anual" data-onde="projeto-dinossauro-anual">Quero o plano anual</a>
           </div>
         </div>
-        <p class="pj-planos__fim">7 dias de garantia nos dois planos · <a href="../../">Ver tudo que tem no clube</a></p>
+        <p class="pricing__perto"><span>✓ 7 dias de garantia nos dois planos</span><span>✓ O mesmo conteúdo nos dois</span><span>✓ Pagamento seguro pela Kiwify</span></p>
+        <p class="pj-planos__fim"><a href="../../">Ver tudo que tem no clube</a></p>
         <p class="pj-planos__fim pj-planos__acesso">Pagou, entrou: é só usar o mesmo e-mail da compra. Você recebe um código de 6 dígitos na hora, sem senha.</p>
         </div>
       </div>
@@ -319,7 +333,7 @@ if __name__ == '__main__':
     </div>
   </footer>
   <div class="sticky-cta">
-    <a href="#plano-anual" class="btn btn--primary">Entrar no clube</a>
+    <a href="#plano-mensal" class="btn btn--primary">Entrar no clube</a>
   </div>
   <script src="../../assets/clube/clube.js" defer></script>
   <script src="../../assets/clube/planos.js" defer></script>

@@ -78,3 +78,20 @@
 .pj-ex__explica { color: var(--text-muted); max-width: 560px; margin: 0 auto 14px; }
 .pj-ex__clube { max-width: 560px; margin: 0 auto 16px; font-weight: 600; }
 .pj-planos__acesso { margin-top: 6px; }
+
+/* PILOTO (10/12/2026): oferta curta entre o exercício e o código. */
+.pj-ponte { max-width: 760px; margin: 22px auto 0; padding: 24px 20px; border-radius: 20px; background: var(--bg-card); border: 1px solid var(--primary); text-align: center; }
+.pj-ponte .pj-h2 { font-size: 1.2rem; line-height: 1.35; margin-bottom: 16px; }
+.pj-ponte__lados { display: grid; gap: 10px; text-align: left; margin-bottom: 18px; }
+.pj-ponte__lado { padding: 14px 16px; border-radius: 14px; border: 1px solid var(--border); background: rgba(255,255,255,.03); }
+.pj-ponte__lado--clube { border-color: var(--border-hover); background: var(--primary-gl); }
+.pj-ponte__lado b { display: block; font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 8px; }
+.pj-ponte__lado--clube b { color: var(--primary); }
+.pj-ponte__lado ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: .93rem; }
+.pj-ponte__lado li { padding-left: 22px; position: relative; }
+.pj-ponte__lado li::before { content: '✓'; position: absolute; left: 0; color: var(--primary); font-weight: 800; }
+.pj-ponte .btn { width: 100%; max-width: 360px; }
+.pj-ponte__nota { margin: 10px 0 0; font-size: .85rem; color: var(--text-muted); }
+@media (min-width: 640px) { .pj-ponte { padding: 28px 28px; } .pj-ponte__lados { grid-template-columns: 1fr 1.4fr; } }
+.pj-transicao { max-width: 620px; margin: 0 auto; text-align: center; font-size: 1.05rem; line-height: 1.6; color: var(--text); }
+.pj-transicao + #planos .pj-planos__titulo { margin-top: 28px; }

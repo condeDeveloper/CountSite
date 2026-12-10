@@ -1,4 +1,4 @@
-// Planos: a barra fixa e os botões que descem até o cartão do plano anual.
+// Planos: a barra fixa e os botões que descem até o cartão do plano (anual ou mensal).
 // Usado pela página de vendas e pelas páginas de projeto.
 // ============================================================
 //   BARRA FIXA: some enquanto os planos estão na tela
@@ -20,7 +20,8 @@
 //   Aqui a descida é feita por script e conferida até parar no cartão.
 // ============================================================
 (function () {
-  var ALVO = '#plano-anual';
+  var ALVOS = ['#plano-anual', '#plano-mensal'];
+  var ALVO = ALVOS[0];
   var rodada = 0;
   // folga no topo: o padrão cobre o topo fixo e o mascote da página de vendas; data-folga muda isso.
   function folga() {
@@ -56,8 +57,17 @@
     })();
   }
   // Chegou de outra página já apontando pros planos (ex.: vitrine de projetos): desce depois de carregar.
-  if (location.hash === ALVO) window.addEventListener('load', function () { setTimeout(descer, 150); });
-  function link(e) { return e.target.closest ? e.target.closest('a[href="' + ALVO + '"]') : null; }
+  if (ALVOS.indexOf(location.hash) >= 0 && document.querySelector(location.hash)) {
+    ALVO = location.hash;
+    window.addEventListener('load', function () { setTimeout(descer, 150); });
+  }
+  // O link diz pra qual cartão descer; o alvo passa a ser o dele.
+  function link(e) {
+    var a = e.target.closest ? e.target.closest('a[href^="#plano-"]') : null;
+    if (!a || ALVOS.indexOf(a.getAttribute('href')) < 0) return null;
+    ALVO = a.getAttribute('href');
+    return a;
+  }
   document.addEventListener('click', function (e) {
     if (!link(e)) return;
     e.preventDefault();

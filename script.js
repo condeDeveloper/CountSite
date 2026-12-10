@@ -28,6 +28,63 @@ document.querySelectorAll('.faq__question').forEach((button) => {
 });
 
 // ============================================================
+//   EXERCÍCIO DA ABERTURA: corrige na hora, igual ao das páginas de projeto
+// ============================================================
+(function exercicioDaAbertura() {
+  const cx = document.querySelector('.demo[data-exercicio]');
+  if (!cx) return;
+  const certa = cx.getAttribute('data-certa');
+  const ops = cx.querySelectorAll('[data-op]');
+  ops.forEach((b) => {
+    b.addEventListener('click', () => {
+      if (cx.classList.contains('is-feito')) return;
+      cx.classList.add('is-feito');
+      const acertou = b.getAttribute('data-op') === certa;
+      ops.forEach((o) => {
+        o.disabled = true;
+        if (o.getAttribute('data-op') === certa) o.classList.add('is-certa');
+      });
+      if (!acertou) b.classList.add('is-errada');
+      cx.querySelector('[data-ex-veredito]').textContent = acertou ? '✅ Acertou!' : '❌ Quase. A certa é a verde.';
+      cx.querySelector('[data-ex-fim]').hidden = false;
+    });
+  });
+
+  // "Testar um exercício": desce até o cartão, põe o foco nele e chama atenção uma vez.
+  document.querySelectorAll('[data-testar]').forEach((a) => {
+    a.addEventListener('click', (e) => {
+      e.preventDefault();
+      const calmo = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      cx.scrollIntoView({ behavior: calmo ? 'auto' : 'smooth', block: window.innerWidth >= 980 ? 'center' : 'start' });
+      cx.focus({ preventScroll: true });
+      cx.classList.remove('is-chamando');
+      void cx.offsetWidth;
+      cx.classList.add('is-chamando');
+    });
+  });
+
+  // No celular, a barra fixa só aparece depois que a abertura E o exercício saem da tela.
+  // Assim ela nunca fica por cima da explicação nem do link que vem depois da correção,
+  // em qualquer largura e com a barra na altura que for.
+  const barra = document.querySelector('.sticky-cta');
+  const acoes = document.querySelector('.hero__actions');
+  if (barra && acoes && 'IntersectionObserver' in window) {
+    let naAbertura = true;
+    let noExercicio = false;
+    const atualiza = () => barra.classList.toggle('is-topo', naAbertura || noExercicio);
+    atualiza();
+    new IntersectionObserver((itens) => {
+      naAbertura = itens[0].isIntersecting || itens[0].boundingClientRect.top > 0;
+      atualiza();
+    }).observe(acoes);
+    new IntersectionObserver((itens) => {
+      noExercicio = itens[0].isIntersecting;
+      atualiza();
+    }).observe(cx);
+  }
+})();
+
+// ============================================================
 //   HEADER: sombra ao rolar
 // ============================================================
 const header = document.querySelector('.header');

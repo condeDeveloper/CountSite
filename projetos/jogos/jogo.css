@@ -38,3 +38,7 @@ body.rodando .comecar, body.demo .comecar { display: none; }
 .fim b { font-size: 26px; font-weight: 800; letter-spacing: -.01em; }
 .fim span { font-size: 15px; color: #a1a1aa; }
 .fim button { margin-top: 6px; border: 0; border-radius: 14px; background: #7c3aed; color: #fff; font: 700 16px/1 system-ui, sans-serif; padding: 14px 22px; cursor: pointer; box-shadow: 0 10px 26px -10px #7c3aed; }
+
+/* Jogo que espera o "Começar" (só a cobrinha, piloto de 10/12/2026): o botão fica embaixo,
+   pra cobra e a comida aparecerem no tabuleiro parado. */
+body[data-inicio="botao"] .comecar { top: auto; bottom: 12%; }

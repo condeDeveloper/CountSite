@@ -29,7 +29,7 @@
 <body>
   <div class="tela-jogo">
     <canvas id="tela"></canvas>
-    <button class="comecar" id="comecar" type="button">▶ Jogar</button>
+    <button class="comecar" id="comecar" type="button">▶ Começar</button>
   </div>
   <div class="pad" id="pad" aria-label="Controles">
     <button class="cima" data-key="ArrowUp" aria-label="Cima">▲</button>
@@ -45,6 +45,9 @@
     (function () {
       const demo = new URLSearchParams(location.search).get('demo') === '1'
       const comeca = () => { if (window.__comecar) window.__comecar() }
+      // A partida só começa no botão "Começar": antes dele, seta, controle e deslize não fazem nada.
+      const travado = () => !demo && !document.body.classList.contains('rodando')
+      window.addEventListener('keydown', (e) => { if (travado() && e.key.startsWith('Arrow')) { e.preventDefault(); e.stopImmediatePropagation() } }, true)
       const aperta = (key) => document.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true }))
       desenha()
       window.addEventListener('keydown', (e) => { if (e.key.startsWith('Arrow')) { e.preventDefault(); if (!demo) comeca() } }, { passive: false })
@@ -52,7 +55,7 @@
 
       document.getElementById('comecar').addEventListener('click', comeca)
       document.querySelectorAll('#pad [data-key]').forEach((b) => {
-        const dispara = (e) => { e.preventDefault(); comeca(); aperta(b.dataset.key); b.classList.add('on'); setTimeout(() => b.classList.remove('on'), 120) }
+        const dispara = (e) => { e.preventDefault(); if (travado()) return; comeca(); aperta(b.dataset.key); b.classList.add('on'); setTimeout(() => b.classList.remove('on'), 120) }
         b.addEventListener('touchstart', dispara, { passive: false })
         b.addEventListener('mousedown', dispara)
       })
@@ -62,7 +65,7 @@
         if (!ini) return
         const t = e.changedTouches[0], dx = t.clientX - ini.x, dy = t.clientY - ini.y
         ini = null
-        if (Math.max(Math.abs(dx), Math.abs(dy)) < 24) return
+        if (Math.max(Math.abs(dx), Math.abs(dy)) < 24 || travado()) return
         comeca()
         if (Math.abs(dx) > Math.abs(dy)) aperta(dx > 0 ? 'ArrowRight' : 'ArrowLeft')
         else aperta(dy > 0 ? 'ArrowDown' : 'ArrowUp')

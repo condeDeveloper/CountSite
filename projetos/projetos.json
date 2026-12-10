@@ -53,7 +53,12 @@
     ],
     "certa": 1,
     "explica": "O alvo é a sua posição mais a sua direção vezes frente. No vermelho frente é 0, então o alvo é você."
-   }
+   },
+   "piloto": {
+    "acertou": "Você entendeu como o fantasma vermelho te persegue.",
+    "errou": "Agora você já sabe como o fantasma vermelho te persegue."
+   },
+   "espera": true
   },
   {
    "slug": "chat-ia",
@@ -103,6 +108,10 @@
     ],
     "certa": 0,
     "explica": "Se só as suas perguntas fossem guardadas, a IA não saberia o que ela mesma disse antes."
+   },
+   "piloto": {
+    "acertou": "Você entendeu por que a IA precisa guardar a própria resposta.",
+    "errou": "Agora você já sabe por que a IA precisa guardar a própria resposta."
    }
   },
   {
@@ -158,6 +167,10 @@
     ],
     "certa": 0,
     "explica": "Três casas vazias também são iguais entre si. O c[a] garante que tem uma letra ali antes de comparar."
+   },
+   "piloto": {
+    "acertou": "Você entendeu como o jogo descobre quem ganhou.",
+    "errou": "Agora você já sabe como o jogo descobre quem ganhou."
    }
   },
   {
@@ -213,6 +226,10 @@
     ],
     "certa": 1,
     "explica": "O every só devolve true quando todas as letras passam no teste. O H ainda não foi chutado."
+   },
+   "piloto": {
+    "acertou": "Você entendeu como o jogo sabe que você ganhou.",
+    "errou": "Agora você já sabe como o jogo sabe que você ganhou."
    }
   },
   {
@@ -263,6 +280,10 @@
     ],
     "certa": 1,
     "explica": "SENHA tem um A só. O primeiro A do chute usa esse A e tira da sobra. O segundo não acha mais nada e fica cinza."
+   },
+   "piloto": {
+    "acertou": "Você entendeu por que a letra repetida fica cinza.",
+    "errou": "Agora você já sabe por que a letra repetida fica cinza."
    }
   },
   {
@@ -318,7 +339,12 @@
     ],
     "certa": 1,
     "explica": "A velocidade cresce sempre, então cada passo desce mais que o anterior. É a gravidade."
-   }
+   },
+   "piloto": {
+    "acertou": "Você entendeu como a gravidade puxa o passarinho.",
+    "errou": "Agora você já sabe como a gravidade puxa o passarinho."
+   },
+   "espera": true
   },
   {
    "slug": "dinossauro",
@@ -368,6 +394,10 @@
     ],
     "certa": 1,
     "explica": "O pulo só vale quando y == CHAO. No ar, nenhuma das duas condições é verdadeira."
+   },
+   "piloto": {
+    "acertou": "Você entendeu por que o dinossauro só pula do chão.",
+    "errou": "Agora você já sabe por que o dinossauro só pula do chão."
    }
   },
   {
@@ -423,10 +453,19 @@
     ],
     "certa": 0,
     "explica": "Linha completa não tem zero, então o filter não guarda ela. Ela some."
-   }
+   },
+   "piloto": {
+    "acertou": "Você entendeu por que a linha completa some.",
+    "errou": "Agora você já sabe por que a linha completa some."
+   },
+   "espera": true
   },
   {
    "slug": "cobrinha",
+   "piloto": {
+    "acertou": "Você entendeu por que a cobra anda.",
+    "errou": "Agora você já sabe por que a cobra anda."
+   },
    "titulo": "Jogo da cobrinha",
    "linguagem": "JavaScript",
    "linhas": 36,
@@ -478,7 +517,8 @@
     ],
     "certa": 0,
     "explica": "pop tira o último item. Cabeça entra na frente, rabo sai atrás: a cobra anda."
-   }
+   },
+   "espera": true
   },
   {
    "slug": "chatbot",
@@ -526,6 +566,10 @@
     ],
     "certa": 0,
     "explica": "Cada chamada é independente. Sem o histórico, o bot esqueceria o que você disse um segundo atrás."
+   },
+   "piloto": {
+    "acertou": "Você entendeu por que o bot precisa do histórico.",
+    "errou": "Agora você já sabe por que o bot precisa do histórico."
    }
   },
   {
@@ -574,6 +618,10 @@
     ],
     "certa": 2,
     "explica": ".exe não está em nenhuma lista, então o laço termina e a função devolve \"Outros\"."
+   },
+   "piloto": {
+    "acertou": "Você entendeu como o script escolhe a pasta de cada arquivo.",
+    "errou": "Agora você já sabe como o script escolhe a pasta de cada arquivo."
    }
   },
   {
@@ -622,6 +670,10 @@
     ],
     "certa": 0,
     "explica": "O if (foco) só soma quando quem acabou foi o foco."
+   },
+   "piloto": {
+    "acertou": "Você entendeu quando o ciclo é contado.",
+    "errou": "Agora você já sabe quando o ciclo é contado."
    }
   },
   {
@@ -670,6 +722,10 @@
     ],
     "certa": 1,
     "explica": "150 é maior que 100, então o if para o saque antes do saldo -= valor."
+   },
+   "piloto": {
+    "acertou": "Você entendeu por que o saldo não fica negativo.",
+    "errou": "Agora você já sabe por que o saldo não fica negativo."
    }
   },
   {
@@ -723,6 +779,10 @@
     ],
     "certa": 0,
     "explica": "double guarda número em binário e às vezes 0,1 + 0,2 não dá exatamente 0,3. decimal dá."
+   },
+   "piloto": {
+    "acertou": "Você entendeu por que dinheiro usa decimal.",
+    "errou": "Agora você já sabe por que dinheiro usa decimal."
    }
   },
   {
@@ -776,6 +836,10 @@
     ],
     "certa": 0,
     "explica": "É a primeira linha do switch: 0 vira \"☀️ céu limpo\"."
+   },
+   "piloto": {
+    "acertou": "Você entendeu como o número do clima vira emoji.",
+    "errou": "Agora você já sabe como o número do clima vira emoji."
    }
   },
   {
@@ -825,6 +889,10 @@
     ],
     "certa": 0,
     "explica": "Saída vira -valor, então somar tudo já dá entradas menos saídas."
+   },
+   "piloto": {
+    "acertou": "Você entendeu como o saldo sai numa soma só.",
+    "errou": "Agora você já sabe como o saldo sai numa soma só."
    }
   }
  ],
